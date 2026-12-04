@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover products, product guides, company news and worldwide export services.">
+<title>Yibaiqian | Global Products & Export</title>
+<style>
+:root{
+  --bg:#08111f;--panel:#101d2e;--panel2:#14243a;
+  --gold:#d8ad62;--text:#f4f6fa;--muted:#a9b5c5;
+  --line:#263950;--green:#20c875;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:6px;padding:12px 19px;
+  background:var(--gold);color:#101522;font-weight:700;display:inline-block}
+button:hover,.btn:hover{opacity:.88}
+header{position:sticky;top:0;z-index:10;background:#08111fee;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;
+  align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+nav a{font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+select{background:var(--panel);color:white;border:1px solid var(--line);
+  padding:9px;border-radius:5px}
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+.hero{padding:90px 22px 75px;background:
+  radial-gradient(ellipse at 80% 30%,#243a56 0%,transparent 48%),
+  linear-gradient(120deg,#0b1728,#08111f)}
+.hero-inner{max-width:1200px;margin:auto;display:grid;
+  grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;
+  font-size:12px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:18px 0}
+h2{font-size:32px;line-height:1.2;margin:0 0 14px}
+h3{margin:8px 0}
+p{color:var(--muted)}
+.hero p{font-size:18px;max-width:620px}
+.hero-art{min-height:320px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(145deg,#172b43,#0d1929);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:25px;color:var(--gold);font-size:24px;font-weight:bold}
+section{padding:75px 0;border-bottom:1px solid #1b2b40}
+.section-head{display:flex;justify-content:space-between;align-items:end;
+  gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.section-head p{max-width:620px;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden}
+.card-body{padding:20px}
+.product-image{height:210px;background:var(--panel2);display:flex;
+  align-items:center;justify-content:center;color:#8395aa;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-image .placeholder{font-size:14px}
+.tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.card h3{font-size:19px}
+.card p{font-size:14px;min-height:44px}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn-outline{background:transparent;color:var(--gold);
+  border:1px solid var(--gold)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.feature-list{padding-left:20px;color:var(--muted)}
+.feature-list li{margin:10px 0}
+.panel{background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:25px}
+input,textarea{width:100%;background:#0b1727;color:white;
+  border:1px solid var(--line);border-radius:6px;padding:13px;margin:7px 0 14px}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;color:var(--muted)}
+.article-meta{font-size:12px;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:3px}
+.review{padding:17px 0;border-bottom:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line);padding:17px 0}
+.faq-item summary{cursor:pointer;font-weight:bold}
+.faq-item p{margin-bottom:0}
+footer{padding:45px 0;background:#060d17}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer a{color:var(--muted)}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:20;
+  background:var(--green);color:#062115;border-radius:40px;
+  padding:13px 20px;font-weight:bold;box-shadow:0 5px 25px #0008}
+.notice{font-size:12px;color:#8291a4}
+.empty{border:1px dashed var(--line);padding:25px;border-radius:8px;color:var(--muted)}
+@media(max-width:800px){
+ .hero-inner,.two-col{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ nav{gap:12px}
+}
+@media(max-width:540px){
+ .grid,.footer-grid{grid-template-columns:1fr}
+ .hero{padding-top:55px}
+ h2{font-size:27px}
+ .nav{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- COMPANY DETAILS: edit the company name and contact details below -->
+<header>
+ <div class="nav">
+  <a class="logo" href="#"><span>YIBAIQIAN</span> GLOBAL</a>
+  <nav>
+   <a href="#products" data-i18n="navProducts">Products</a>
+   <a href="#about" data-i18n="navAbout">About</a>
+   <a href="#articles" data-i18n="navArticles">Articles & News</a>
+   <a href="#reviews" data-i18n="navReviews">Reviews</a>
+   <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <select id="language" aria-label="Select language">
+   <option value="en">English</option>
+   <option value="zh">简体中文</option>
+   <option value="es">Español</option>
+   <option value="fr">Français</option>
+   <option value="de">Deutsch</option>
+   <option value="pt">Português</option>
+   <option value="ar">العربية</option>
+   <option value="hi">हिन्दी</option>
+   <option value="ru">Русский</option>
+   <option value="ja">日本語</option>
+   <option value="ko">한국어</option>
+   <option value="it">Italiano</option>
+   <option value="nl">Nederlands</option>
+   <option value="tr">Türkçe</option>
+   <option value="id">Bahasa Indonesia</option>
+  </select>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="hero-inner">
+   <div>
+    <div class="eyebrow" data-i18n="heroEyebrow">Global products · Worldwide trade</div>
+    <h1 data-i18n="heroTitle">Discover Products. Build Global Partnerships.</h1>
+    <p data-i18n="heroText">Explore our product range, learn about new technologies and connect with our team for worldwide business inquiries.</p>
+    <a class="btn" href="#products" data-i18n="explore">Explore Products</a>
+    <a class="btn btn-outline" href="#contact" data-i18n="contactUs">Contact Us</a>
+   </div>
+   <div class="hero-art">
+    YOUR COMPANY / FEATURED PRODUCT IMAGE
+   </div>
+  </div>
+ </div>
+
+ <section id="products">
+  <div class="wrap">
+   <div class="section-head">
+    <div><div class="eyebrow">01 / Catalogue</div>
+     <h2 data-i18n="productsTitle">Our Products</h2>
+     <p data-i18n="productsIntro">Explore our range. Select a product to request details, pricing and export information.</p>
+    </div>
+    <input id="productSearch" style="max-width:260px" placeholder="Search products..." aria-label="Search products">
+   </div>
+   <div class="grid" id="productGrid"></div>
+  </div>
+ </section>
+
+ <section id="product-detail">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">02 / Product information</div>
+    <h2 data-i18n="detailTitle">Product Details & Specifications</h2>
+    <p id="detailIntro">Select a product above to display its detailed information here.</p>
+    <ul class="feature-list" id="detailFeatures">
+     <li>Product overview and description</li>
+     <li>Technical specifications</li>
+     <li>Applications and key features</li>
+     <li>Export and shipping information</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <h3 id="detailName">Featured product</h3>
+    <p id="detailSpecs">Add your product specifications in the product data section of this file.</p>
+    <a class="btn" id="detailInquiry" href="#contact">Request a quotation</a>
+   </div>
+  </div>
+ </section>
+
+ <section id="about">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">03 / Company</div>
+    <h2 data-i18n="aboutTitle">A Partner for Global Business</h2>
+    <p data-i18n="aboutText">Introduce your company, your team, your experience, your quality standards and the markets you serve. Replace this text with your official company profile.</p>
+   </div>
+   <div class="panel">
+    <h3 data-i18n="globalTitle">Worldwide Distribution</h3>
+    <p data-i18n="globalText">Add information about export services, product customization, shipping arrangements, certifications and after-sales support.</p>
+    <ul class="feature-list">
+     <li>International inquiries</li>
+     <li>Product and order support</li>
+     <li>Export documentation information</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- ARTICLE SPACE: add your daily news and product guides in the articles array -->
+ <section id="articles">
+  <div class="wrap">
+   <div class="section-head">
+    <div><div class="eyebrow">04 / Knowledge centre</div>
+     <h2 data-i18n="articlesTitle">Everyday Articles & News</h2>
+     <p data-i18n="articlesIntro">Product explainers, industry news, buying guides, company updates and practical advice.</p>
+    </div>
+   </div>
+   <div class="grid" id="articleGrid"></div>
+  </div>
+ </section>
+
+ <section id="reviews">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">05 / Customer feedback</div>
+    <h2 data-i18n="reviewsTitle">Customer Reviews</h2>
+    <p data-i18n="reviewsIntro">Read customer experiences and share your feedback about a product or service.</p>
+    <div id="reviewList"></div>
+   </div>
+   <div class="panel">
+    <h3 data-i18n="leaveReview">Leave a Review</h3>
+    <form id="reviewForm">
+     <label>Your name</label><input id="reviewName" required>
+     <label>Product</label><input id="reviewProduct" required>
+     <label>Rating</label>
+     <select id="reviewRating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+     <label>Your review</label><textarea id="reviewText" required></textarea>
+     <button type="submit" data-i18n="submitReview">Submit Review</button>
+    </form>
+    <p class="notice">Demo only: reviews are displayed in this browser. Connect a database and moderation system for a live website.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="questions">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">06 / Customer support</div>
+    <h2 data-i18n="questionsTitle">Product Questions & Answers</h2>
+    <div id="questionList"></div>
+   </div>
+   <div class="panel">
+    <h3 data-i18n="askQuestion">Ask a Product Question</h3>
+    <form id="questionForm">
+     <label>Your name</label><input id="questionName" required>
+     <label>Product</label><input id="questionProduct" required>
+     <label>Your question</label><textarea id="questionText" required></textarea>
+     <button type="submit" data-i18n="sendQuestion">Send Question</button>
+    </form>
+    <p class="notice">Questions are shown as pending in this demo. Add a secure admin system to publish company answers.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="faq">
+  <div class="wrap">
+   <div class="eyebrow">07 / Help centre</div>
+   <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+   <details class="faq-item"><summary>How can I request product pricing?</summary><p>Use the inquiry form or WhatsApp button and tell us which product you are interested in.</p></details>
+   <details class="faq-item"><summary>Can I ask about international shipping?</summary><p>Contact the company with your destination country and product requirements.</p></details>
+   <details class="faq-item"><summary>Can I request more product information?</summary><p>Yes. Send us your questions through the contact form or WhatsApp.</p></details>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">08 / Get in touch</div>
+    <h2 data-i18n="contactTitle">Contact Our Team</h2>
+    <p data-i18n="contactIntro">Tell us what you need. Our team can help with product information, quotations and export inquiries.</p>
+    <p><strong>Company:</strong> Linyi Yibaiqian Trading Co., Ltd.</p>
+    <p><strong>Email:</strong> <a id="emailLink" href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
+    <p><strong>WhatsApp:</strong> <a id="whatsappText" href="#">+00 000 000 0000 — replace with your number</a></p>
+    <p><strong>Address:</strong> ADD YOUR OFFICIAL COMPANY ADDRESS</p>
+   </div>
+   <div class="panel">
+    <h3 data-i18n="sendInquiry">Send an Inquiry</h3>
+    <form id="contactForm">
+     <label>Your name</label><input id="contactName" required>
+     <label>Email or WhatsApp</label><input id="contactEmail" required>
+     <label>Product of interest</label><input id="contactProduct">
+     <label>Message</label><textarea id="contactMessage" required></textarea>
+     <button type="submit" data-i18n="sendInquiry">Send Inquiry</button>
+    </form>
+    <p class="notice">This starter opens an email draft. Connect a backend to securely receive and manage inquiries online.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap footer-grid">
+  <div><div class="logo"><span>YIBAIQIAN</span> GLOBAL</div>
+   <p>Global products. Worldwide connections.</p>
+   <p class="notice">© <span id="year"></span> Linyi Yibaiqian Trading Co., Ltd. All rights reserved.</p>
+  </div>
+  <div><h3>Explore</h3><p><a href="#products">Products</a></p><p><a href="#articles">Articles & News</a></p><p><a href="#reviews">Reviews</a></p></div>
+  <div><h3>Contact</h3><p><a href="#contact">Contact us</a></p><p><a id="footerWhatsApp" href="#">WhatsApp</a></p><p><a id="footerEmail" href="mailto:YOUR_EMAIL@example.com">Email</a></p></div>
+ </div>
+</footer>
+
+<a class="whatsapp" id="whatsappButton" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
+
+<script>
+/* ==========================================================
+   EDIT YOUR COMPANY DETAILS HERE
+   Use the international format for WhatsApp, digits only.
+   Example: 31612345678 (do not include + or spaces).
+========================================================== */
+const COMPANY = {
+  whatsapp: "YOUR_WHATSAPP_NUMBER",
+  email: "YOUR_EMAIL@example.com",
+  name: "Linyi Yibaiqian Trading Co., Ltd."
+};
+
+/* ==========================================================
+   ADD PRODUCTS HERE.
+   Duplicate an object to add another product.
+   Use your own real product details and image paths.
+========================================================== */
+const products = [
+ {id:1,name:"Electric Scooter — Model 01",category:"Electric Scooters",
+  image:"",description:"Add your product description here.",
+  specs:"Add motor, battery, range, dimensions, weight and other specifications.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""},
+ {id:2,name:"Electric Tricycle — Model 02",category:"Electric Trikes",
+  image:"",description:"Add your product description here.",
+  specs:"Add verified technical specifications here.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""},
+ {id:3,name:"Agricultural Machinery — Model 03",category:"Agricultural Machinery",
+  image:"",description:"Add your product description here.",
+  specs:"Add verified technical specifications here.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""},
+ {id:4,name:"Drone — Model 04",category:"Drones",
+  image:"",description:"Add your product description here.",
+  specs:"Add verified technical specifications here.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""},
+ {id:5,name:"Robot Dog — Model 05",category:"Robot Dogs",
+  image:"",description:"Add your product description here.",
+  specs:"Add verified technical specifications here.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""},
+ {id:6,name:"Fire Truck — Model 06",category:"Fire Trucks",
+  image:"",description:"Add your product description here.",
+  specs:"Add verified technical specifications here.",
+  features:["Add key feature","Add technical advantage","Add application"],
+  inquiry:""}
+];
+
+/* ==========================================================
+   ADD ARTICLES AND DAILY NEWS HERE.
+   Add a new object for each article.
+========================================================== */
+const articles = [
+ {title:"Understanding Our Products: A Beginner's Guide",
+  category:"Product Guide",date:"Add publication date",
+  summary:"Explain what the product is, how it works, its main features and who it is designed for.",
+  body:"Write your full article here. You can explain the product definition, technology, uses, maintenance, advantages and buying considerations."},
+ {title:"Company News and Industry Updates",
+  category:"Daily News",date:"Add publication date",
+  summary:"Add the latest company announcements, product releases and relevant industry developments.",
+  body:"Write your news article here. Include the publication date and verify all facts before publishing."},
+ {title:"How to Choose the Right Product",
+  category:"Buying Guide",date:"Add publication date",
+  summary:"Create useful educational content to help customers compare products and make informed decisions.",
+  body:"Add your full buying guide here, including comparison points and advice for customers."}
+];
+
+/* Starter translations for the main navigation and interface.
+   Add translations for product/article content separately.
+   Other languages fall back to English until translated. */
+const translations = {
+ en:{navProducts:"Products",navAbout:"About",navArticles:"Articles & News",navReviews:"Reviews",navContact:"Contact",heroEyebrow:"Global products · Worldwide trade",heroTitle:"Discover Products. Build Global Partnerships.",heroText:"Explore our product range, learn about new technologies and connect with our team for worldwide business inquiries.",explore:"Explore Products",contactUs:"Contact Us",productsTitle:"Our Products",productsIntro:"Explore our range. Select a product to request details, pricing and export information.",detailTitle:"Product Details & Specifications",aboutTitle:"A Partner for Global Business",aboutText:"Introduce your company, your team, your experience, your quality standards and the markets you serve. Replace this text with your official company profile.",globalTitle:"Worldwide Distribution",globalText:"Add information about export services, product customization, shipping arrangements, certifications and after-sales support.",articlesTitle:"Everyday Articles & News",articlesIntro:"Product explainers, industry news, buying guides, company updates and practical advice.",reviewsTitle:"Customer Reviews",reviewsIntro:"Read customer experiences and share your feedback about a product or service.",leaveReview:"Leave a Review",submitReview:"Submit Review",questionsTitle:"Product Questions & Answers",askQuestion:"Ask a Product Question",sendQuestion:"Send Question",faqTitle:"Frequently Asked Questions",contactTitle:"Contact Our Team",contactIntro:"Tell us what you need. Our team can help with product information, quotations and export inquiries.",sendInquiry:"Send an Inquiry"},
+ zh:{navProducts:"产品",navAbout:"关于我们",navArticles:"文章与新闻",navReviews:"客户评价",navContact:"联系我们",heroEyebrow:"全球产品 · 国际贸易",heroTitle:"发现优质产品，建立全球合作伙伴关系。",heroText:"探索我们的产品，了解新技术，并联系我们进行国际商务咨询。",explore:"浏览产品",contactUs:"联系我们",productsTitle:"我们的产品",productsIntro:"浏览产品并咨询详情、价格和出口信息。",detailTitle:"产品详情与规格",aboutTitle:"值得信赖的全球商业伙伴",aboutText:"在此介绍公司、团队、经验、质量标准和服务市场。",globalTitle:"全球分销",globalText:"添加出口服务、定制、运输、认证和售后支持信息。",articlesTitle:"每日文章与新闻",articlesIntro:"产品介绍、行业新闻、购买指南和公司动态。",reviewsTitle:"客户评价",reviewsIntro:"阅读客户体验并分享您的反馈。",leaveReview:"发表评价",submitReview:"提交评价",questionsTitle:"产品问题与解答",askQuestion:"提出产品问题",sendQuestion:"发送问题",faqTitle:"常见问题",contactTitle:"联系我们",contactIntro:"请告诉我们您的需求。我们可以提供产品信息、报价和出口咨询。",sendInquiry:"发送询价"},
+ es:{navProducts:"Productos",navAbout:"Nosotros",navArticles:"Artículos y noticias",navReviews:"Opiniones",navContact:"Contacto",productsTitle:"Nuestros productos",articlesTitle:"Artículos diarios y noticias",reviewsTitle:"Opiniones de clientes",contactTitle:"Contacte con nuestro equipo",explore:"Ver productos",contactUs:"Contáctenos"},
+ fr:{navProducts:"Produits",navAbout:"À propos",navArticles:"Articles et actualités",navReviews:"Avis",navContact:"Contact",productsTitle:"Nos produits",articlesTitle:"Articles et actualités",reviewsTitle:"Avis clients",contactTitle:"Contactez notre équipe",explore:"Voir les produits",contactUs:"Nous contacter"},
+ de:{navProducts:"Produkte",navAbout:"Über uns",navArticles:"Artikel & Nachrichten",navReviews:"Bewertungen",navContact:"Kontakt",productsTitle:"Unsere Produkte",articlesTitle:"Artikel und Nachrichten",reviewsTitle:"Kundenbewertungen",contactTitle:"Kontaktieren Sie uns",explore:"Produkte ansehen",contactUs:"Kontakt"},
+ pt:{navProducts:"Produtos",navAbout:"Sobre",navArticles:"Artigos e notícias",navReviews:"Avaliações",navContact:"Contato",productsTitle:"Nossos produtos",articlesTitle:"Artigos e notícias",reviewsTitle:"Avaliações de clientes",contactTitle:"Fale com nossa equipe",explore:"Ver produtos",contactUs:"Fale conosco"},
+ ar:{navProducts:"المنتجات",navAbout:"من نحن",navArticles:"المقالات والأخبار",navReviews:"التقييمات",navContact:"اتصل بنا",productsTitle:"منتجاتنا",articlesTitle:"المقالات والأخبار اليومية",reviewsTitle:"آراء العملاء",contactTitle:"تواصل مع فريقنا",explore:"استكشف المنتجات",contactUs:"اتصل بنا"},
+ hi:{navProducts:"उत्पाद",navAbout:"हमारे बारे में",navArticles:"लेख और समाचार",navReviews:"समीक्षाएँ",navContact:"संपर्क",productsTitle:"हमारे उत्पाद",articlesTitle:"दैनिक लेख और समाचार",reviewsTitle:"ग्राहक समीक्षाएँ",contactTitle:"हमारी टीम से संपर्क करें",explore:"उत्पाद देखें",contactUs:"संपर्क करें"},
+ ru:{navProducts:"Продукция",navAbout:"О компании",navArticles:"Статьи и новости",navReviews:"Отзывы",navContact:"Контакты",productsTitle:"Наша продукция",articlesTitle:"Статьи и новости",reviewsTitle:"Отзывы клиентов",contactTitle:"Свяжитесь с нами",explore:"Смотреть продукцию",contactUs:"Связаться"},
+ ja:{navProducts:"製品",navAbout:"会社概要",navArticles:"記事・ニュース",navReviews:"レビュー",navContact:"お問い合わせ",productsTitle:"当社の製品",articlesTitle:"日々の記事とニュース",reviewsTitle:"お客様のレビュー",contactTitle:"お問い合わせ",explore:"製品を見る",contactUs:"お問い合わせ"},
+ ko:{navProducts:"제품",navAbout:"회사 소개",navArticles:"기사 및 뉴스",navReviews:"리뷰",navContact:"문의",productsTitle:"당사 제품",articlesTitle:"일일 기사 및 뉴스",reviewsTitle:"고객 리뷰",contactTitle:"문의하기",explore:"제품 보기",contactUs:"문의하기"},
+ it:{navProducts:"Prodotti",navAbout:"Chi siamo",navArticles:"Articoli e notizie",navReviews:"Recensioni",navContact:"Contatti",productsTitle:"I nostri prodotti",articlesTitle:"Articoli e notizie",reviewsTitle:"Recensioni dei clienti",contactTitle:"Contatta il nostro team",explore:"Scopri i prodotti",contactUs:"Contattaci"},
+ nl:{navProducts:"Producten",navAbout:"Over ons",navArticles:"Artikelen en nieuws",navReviews:"Beoordelingen",navContact:"Contact",productsTitle:"Onze producten",articlesTitle:"Dagelijkse artikelen en nieuws",reviewsTitle:"Klantbeoordelingen",contactTitle:"Neem contact op",explore:"Bekijk producten",contactUs:"Contact opnemen"},
+ tr:{navProducts:"Ürünler",navAbout:"Hakkımızda",navArticles:"Makaleler ve haberler",navReviews:"Yorumlar",navContact:"İletişim",productsTitle:"Ürünlerimiz",articlesTitle:"Günlük makaleler ve haberler",reviewsTitle:"Müşteri yorumları",contactTitle:"Ekibimizle iletişime geçin",explore:"Ürünleri keşfet",contactUs:"Bize ulaşın"},
+ id:{navProducts:"Produk",navAbout:"Tentang",navArticles:"Artikel & Berita",navReviews:"Ulasan",navContact:"Kontak",productsTitle:"Produk Kami",articlesTitle:"Artikel dan berita harian",reviewsTitle:"Ulasan pelanggan",contactTitle:"Hubungi tim kami",explore:"Jelajahi Produk",contactUs:"Hubungi Kami"}
+};
+
+function renderProducts(filter=""){
+ const grid=document.getElementById("productGrid");
+ const items=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(filter.toLowerCase()));
+ grid.innerHTML=items.map(p=>`
+  <article class="card">
+   <div class="product-image">${p.image?`<img src="${p.image}" alt="${p.name}">`:`<span class="placeholder">ADD PRODUCT IMAGE</span>`}</div>
+   <div class="card-body">
+    <div class="tag">${p.category}</div><h3>${p.name}</h3>
+    <p>${p.description}</p>
+    <div class="card-actions">
+     <button onclick="showProduct(${p.id})">View Details</button>
+     <a class="btn btn-outline" href="#contact" onclick="selectInquiry('${p.name.replace(/'/g,"")}')">Inquiry</a>
+    </div>
+   </div>
+  </article>`).join("")||'<div class="empty">No products found.</div>';
+}
+function showProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailIntro").textContent=p.description;
+ document.getElementById("detailSpecs").textContent=p.specs;
+ document.getElementById("detailFeatures").innerHTML=p.features.map(x=>`<li>${x}</li>`).join("");
+ document.getElementById("detailInquiry").onclick=()=>selectInquiry(p.name);
+ document.getElementById("product-detail").scrollIntoView({behavior:"smooth"});
+}
+function selectInquiry(name){document.getElementById("contactProduct").value=name;}
+function renderArticles(){
+ document.getElementById("articleGrid").innerHTML=articles.map((a,i)=>`
+ <article class="card"><div class="card-body">
+ <div class="article-meta">${a.category} · ${a.date}</div><h3>${a.title}</h3>
+ <p>${a.summary}</p><button class="btn-outline" onclick="readArticle(${i})">Read Article</button>
+ </div></article>`).join("");
+}
+function readArticle(i){
+ const a=articles[i];
+ alert(a.title+"\\n\\n"+a.body);
+}
+let reviews=[];
+let questions=[];
+function renderReviews(){
+ document.getElementById("reviewList").innerHTML=reviews.length?reviews.map(r=>`
+ <div class="review"><strong>${escapeHTML(r.name)}</strong> · ${escapeHTML(r.product)}
+ <div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+ <p>${escapeHTML(r.text)}</p></div>`).join(""):'<p class="empty">Be the first to leave a review.</p>';
+}
+function renderQuestions(){
+ document.getElementById("questionList").innerHTML=questions.length?questions.map(q=>`
+ <div class="review"><strong>${escapeHTML(q.product)}</strong>
+ <p>${escapeHTML(q.text)}</p><span class="notice">Question submitted by ${escapeHTML(q.name)} · Awaiting company response</span></div>`).join(""):'<p class="empty">No questions yet. Ask us about a product.</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+document.getElementById("productSearch").addEventListener("input",e=>renderProducts(e.target.value));
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ reviews.unshift({name:reviewName.value,product:reviewProduct.value,rating:+reviewRating.value,text:reviewText.value});
+ renderReviews();e.target.reset();
+});
+document.getElementById("questionForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ questions.unshift({name:questionName.value,product:questionProduct.value,text:questionText.value});
+ renderQuestions();e.target.reset();
+});
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const subject=encodeURIComponent("Website inquiry: "+contactProduct.value);
+ const body=encodeURIComponent("Name: "+contactName.value+"\nContact: "+contactEmail.value+"\nProduct: "+contactProduct.value+"\n\nMessage:\n"+contactMessage.value);
+ location.href="mailto:"+COMPANY.email+"?subject="+subject+"&body="+body;
+});
+function setLanguage(lang){
+ const dict=translations[lang]||translations.en;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(dict[key])el.textContent=dict[key];
+ });
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+
+function setupContact(){
+ const validNumber=COMPANY.whatsapp.replace(/\D/g,"");
+ const wa=validNumber&&!COMPANY.whatsapp.includes("YOUR_")?"https://wa.me/"+validNumber:"#contact";
+ document.getElementById("whatsappButton").href=wa;
+ document.getElementById("footerWhatsApp").href=wa;
+ document.getElementById("whatsappText").href=wa;
+ document.getElementById("emailLink").href="mailto:"+COMPANY.email;
+ document.getElementById("emailLink").textContent=COMPANY.email;
+ document.getElementById("footerEmail").href="mailto:"+COMPANY.email;
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();renderArticles();renderReviews();renderQuestions();setupContact();
+</script>
+</body>
+</html>
