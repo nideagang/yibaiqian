@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Linyi Yibaiqian Trading Co., Ltd. — electric scooters, motorcycles, tricycles, robot dogs, drones, agricultural machinery, fire trucks and hardware tools for worldwide export.">
+<meta name="description" content="Linyi Yibaiqian Trading Co., Ltd. — electric motorcycles, tricycles, robot dogs, drones, agricultural machinery and fire trucks for worldwide export.">
 <title>Yibaiqian | Global Products & Export</title>
 <style>
 :root{
@@ -26,7 +26,7 @@ header{position:sticky;top:0;z-index:10;background:#08111fee;
   align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:800;letter-spacing:1px}
 .logo span{color:var(--gold)}
-nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 nav a{font-size:14px;color:var(--muted)}
 nav a:hover{color:var(--gold)}
 select{background:var(--panel);color:white;border:1px solid var(--line);
@@ -58,6 +58,10 @@ section{padding:75px 0;border-bottom:1px solid #1b2b40}
 .card{background:var(--panel);border:1px solid var(--line);
   border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.product-image{height:210px;background:var(--panel2);display:flex;
+  align-items:center;justify-content:center;color:#8395aa;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-image .placeholder{font-size:12px;padding:12px;text-align:center;word-break:break-all}
 .tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
 .card h3{font-size:19px}
 .card p{font-size:14px;min-height:44px}
@@ -102,6 +106,12 @@ footer a:hover{color:var(--gold)}
   padding:26px 18px;text-align:center;font-weight:bold;font-size:15px}
 .cert span{display:block;font-size:12px;font-weight:normal;color:var(--muted);margin-top:6px}
 
+/* --- detail image --- */
+.detail-image{height:200px;background:var(--panel2);border-radius:8px;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;color:#8395aa;font-size:12px}
+.detail-image img{width:100%;height:100%;object-fit:cover}
+
 /* --- whatsapp section --- */
 .wa-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .btn-wa{background:var(--green);color:#062115}
@@ -121,27 +131,7 @@ footer a:hover{color:var(--gold)}
 .modal-box h3{margin-top:0;font-size:23px}
 .modal-close{margin-top:18px}
 
-/* --- electric scooter series --- */
-.scooter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.scooter-card{background:var(--panel);border:1px solid var(--line);
-  border-radius:10px;padding:20px;display:flex;flex-direction:column}
-.scooter-img{height:220px;overflow:hidden;border-radius:8px;
-  margin-bottom:15px;background:var(--panel2);
-  display:flex;align-items:center;justify-content:center}
-.scooter-img img{width:100%;height:100%;object-fit:cover}
-.scooter-img .ph{font-size:12px;color:#8395aa;padding:12px;
-  text-align:center;word-break:break-all}
-.scooter-card h3{color:var(--gold);margin:0 0 8px;font-size:19px}
-.scooter-card p{font-size:14px;color:var(--muted);margin:0 0 12px}
-.scooter-specs{margin:0 0 14px;padding-left:18px;color:var(--muted);
-  font-size:13px;line-height:1.8}
-.scooter-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;
-  align-items:center;padding-top:10px}
-.scooter-actions a{font-size:14px;color:var(--gold);
-  border-bottom:1px solid var(--gold)}
-.scooter-actions a.pdf{color:var(--muted);border-bottom:1px dashed #9ca3af}
-
-/* --- hardware catalogue --- */
+/* --- NEW: hardware catalogue --- */
 .hw-controls{display:flex;gap:12px;margin:0 0 18px}
 .hw-controls input{width:100%;margin:0;padding:13px;background:var(--panel);
   color:#fff;border:1px solid var(--line);border-radius:6px}
@@ -164,14 +154,13 @@ footer a:hover{color:var(--gold)}
 @media(max-width:800px){
  .hero-inner,.two-col{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(2,1fr)}
- .scooter-grid{grid-template-columns:repeat(2,1fr)}
  .hw-grid{grid-template-columns:repeat(2,1fr)}
  .stats-grid,.cert-grid{grid-template-columns:repeat(2,1fr)}
  .footer-grid{grid-template-columns:1fr 1fr}
  nav{gap:12px}
 }
 @media(max-width:540px){
- .grid,.scooter-grid,.hw-grid,.footer-grid,.stats-grid,.cert-grid{grid-template-columns:1fr}
+ .grid,.hw-grid,.footer-grid,.stats-grid,.cert-grid{grid-template-columns:1fr}
  .hero{padding-top:55px}
  h2{font-size:27px}
  .nav{justify-content:center}
@@ -185,13 +174,7 @@ footer a:hover{color:var(--gold)}
  <div class="nav">
   <a class="logo" href="#"><span>YIBAIQIAN</span> GLOBAL</a>
   <nav>
-   <!-- ============================================================
-        NAV "Products" now points to the standalone hardware catalogue
-        page (products.html), as requested. If you prefer a one-page
-        site, change href="products.html" to href="#hardware".
-   ============================================================ -->
-   <a href="products.html" data-i18n="navProducts">Products</a>
-   <a href="#scooters" data-i18n="navScooters">Scooters</a>
+   <a href="#products" data-i18n="navProducts">Products</a>
    <a href="#hardware" data-i18n="navHardware">Hardware</a>
    <a href="#about" data-i18n="navAbout">About</a>
    <a href="#certifications" data-i18n="navCert">Certifications</a>
@@ -220,14 +203,13 @@ footer a:hover{color:var(--gold)}
 </header>
 
 <main>
- <!-- ================= HERO ================= -->
  <div class="hero">
   <div class="hero-inner">
    <div>
     <div class="eyebrow" data-i18n="heroEyebrow">Linyi Yibaiqian Trading Co., Ltd. · Worldwide export</div>
     <h1 data-i18n="heroTitle">Electric Mobility, Robotics &amp; Machinery for Global Markets</h1>
-    <p data-i18n="heroText">From electric scooters, motorcycles and tricycles to drones, robot dogs, agricultural tractors, fire trucks and hardware tools — export-ready equipment with OEM customization.</p>
-    <a class="btn" href="#scooters" data-i18n="explore">Explore Products</a>
+    <p data-i18n="heroText">From electric motorcycles and tricycles to drones, robot dogs, agricultural tractors and fire trucks — export-ready equipment with OEM customization.</p>
+    <a class="btn" href="#products" data-i18n="explore">Explore Products</a>
     <a class="btn btn-outline" href="#contact" data-i18n="contactUs">Contact Us</a>
    </div>
    <div class="hero-art">
@@ -238,7 +220,6 @@ footer a:hover{color:var(--gold)}
   </div>
  </div>
 
- <!-- ================= WHY US ================= -->
  <section id="why">
   <div class="wrap">
    <div class="section-head">
@@ -257,178 +238,47 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= ELECTRIC SCOOTER SERIES (NEW) ================= -->
- <section id="scooters">
+ <section id="products">
   <div class="wrap">
    <div class="section-head">
-    <div>
-     <div class="eyebrow">01 / Electric scooter series</div>
-     <h2>电动摩托系列 Electric Scooter Series</h2>
-     <p>City commuters, delivery models, folding bikes and heavy-duty carriers — click "Inquiry" to send us the model you need.</p>
+    <div><div class="eyebrow">01 / Catalogue</div>
+     <h2 data-i18n="productsTitle">Our Products</h2>
+     <p data-i18n="productsIntro">Explore our range. Select a product to request details, pricing and export information.</p>
     </div>
+    <input id="productSearch" style="max-width:260px" placeholder="Search products..." aria-label="Search products">
    </div>
-   <div class="scooter-grid">
+   <div class="grid" id="productGrid"></div>
+  </div>
+ </section>
 
-    <!-- 金鹰 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="金鹰.png" alt="Jinying Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">金鹰.png</span>
-     </div>
-     <h3>金鹰</h3>
-     <p>搭载48V350W无刷电机，6管智能控制器，最高时速35km/h，配备14*2.5真空胎，最大载重200kg，车身稳重，日常通勤耐用，包装尺寸130×35×65cm，适合城市短途代步与日常出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('金鹰 Jinying Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 酷战 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="酷战.png" alt="Kuzhan Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">酷战.png</span>
-     </div>
-     <h3>酷战</h3>
-     <p>搭载48V350W无刷电机，6管智能控制器，最高时速40km/h，采用14*2.5真空胎，最大载重200kg，标配转向灯与液晶显示仪表，包装尺寸130×32×65cm，外观硬朗，适合日常通勤与短途出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('酷战 Kuzhan Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 雪地外卖车 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="雪地外卖车.png" alt="Snow Food Delivery Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">雪地外卖车.png</span>
-     </div>
-     <h3>雪地外卖车</h3>
-     <p>搭载48V800W高速电机，9管智能控制器，最高时速45km/h，采用16*4.0加宽真空胎，最大载重200kg，配备液晶显示仪表与前后碟刹，净重48kg，包装尺寸150×29×78cm，适合外卖配送、冬季通勤与复杂路面出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('雪地外卖车 Snow Food Delivery Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 双响炮 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="双响炮.png" alt="Shuangxiangpao Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">双响炮.png</span>
-     </div>
-     <h3>双响炮</h3>
-     <p>搭载60V/72V500W无刷电机，9管智能控制器，最高时速45km/h，采用14*2.75真空胎，最大载重250kg，标配转向灯与液晶显示仪表，包装尺寸145×35×75cm，动力稳定，承载能力强，适合日常代步与短途配送。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('双响炮 Shuangxiangpao Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- N1 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="N1.png" alt="N1 Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">N1.png</span>
-     </div>
-     <h3>N1</h3>
-     <p>搭载48V/60V1000W无刷电机，12管智能控制器，最高时速65km/h，采用14*3.0真空胎，最大载重250kg，标配转向灯与液晶显示仪表，包装尺寸165×45×83cm，动力强劲，适合高速通勤与短途出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('N1 Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- B2 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="B2.png" alt="B2 Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">B2.png</span>
-     </div>
-     <h3>B2</h3>
-     <p>搭载48V/60V1000W无刷电机，12管智能控制器，最高时速65km/h，采用14*3.0真空胎，最大载重250kg，标配转向灯与液晶显示仪表，包装尺寸165×45×83cm，外观简洁，动力表现突出，适合城市通勤。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('B2 Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 小海豚 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="小海豚.png" alt="Little Dolphin Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">小海豚.png</span>
-     </div>
-     <h3>小海豚</h3>
-     <p>搭载24V250W电机，智能控制器，最高时速20km/h，配备8寸真空胎，最大载重100kg，车身支持可折叠设计，包装尺寸90×30×45cm，轻巧便携，适合短途代步、校园出行与家庭使用。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('小海豚 Little Dolphin Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 代驾车 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="代驾车.png" alt="Ride-Hailing Electric Bike" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">代驾车.png</span>
-     </div>
-     <h3>代驾车</h3>
-     <p>搭载48V350W电机，智能控制器，最高时速40km/h，采用14*2.5真空胎，最大载重160kg，配备液晶仪表与高亮大灯，车身支持可折叠设计，适合代驾、短途代步与城市灵活出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('代驾车 Ride-Hailing Electric Bike')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- 载重王 -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="载重王.png" alt="Heavy Duty Electric Scooter" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">载重王.png</span>
-     </div>
-     <h3>载重王</h3>
-     <p>搭载72V1500W无刷电机，12管智能控制器，最高时速65km/h，采用14*3.0真空胎，最大载重400kg，标配LED大灯与前后碟刹，包装尺寸185×45×85cm，承载能力强，适合货运、配送、重载出行。</p>
-     <div class="scooter-actions">
-      <a href="#contact" onclick="selectInquiry('载重王 Heavy Duty Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
-    <!-- NEW PRODUCT CARD -->
-    <article class="scooter-card">
-     <div class="scooter-img">
-      <img src="images/products/new-scooter.jpg" alt="New Electric Scooter"
-           loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="ph" style="display:none">images/products/new-scooter.jpg</span>
-     </div>
-     <h3>New Electric Scooter</h3>
-     <p>This electric scooter is designed for daily transportation. It features a powerful motor, durable battery, comfortable seating and modern design.</p>
-     <ul class="scooter-specs">
-      <li>Motor: 800W</li>
-      <li>Battery: 48V</li>
-      <li>Maximum Speed: 40 km/h</li>
-      <li>Maximum Load: 200 kg</li>
-     </ul>
-     <div class="scooter-actions">
-      <a class="pdf" href="files/new-scooter-catalogue.pdf" target="_blank" rel="noopener">
-       Download Product Catalogue (PDF)
-      </a>
-      <a href="#contact" onclick="selectInquiry('New Electric Scooter')">Inquiry 立即询盘</a>
-     </div>
-    </article>
-
+ <section id="product-detail">
+  <div class="wrap two-col">
+   <div>
+    <div class="eyebrow">02 / Product information</div>
+    <h2 data-i18n="detailTitle">Product Details &amp; Specifications</h2>
+    <p id="detailIntro">Select a product above to display its detailed information here.</p>
+    <ul class="feature-list" id="detailFeatures">
+     <li>Product overview and description</li>
+     <li>Technical specifications</li>
+     <li>Applications and key features</li>
+     <li>Export and shipping information</li>
+    </ul>
+   </div>
+   <div class="panel">
+    <div class="detail-image" id="detailImage"></div>
+    <h3 id="detailName">Featured product</h3>
+    <p id="detailSpecs">Select a product to see its specifications.</p>
+    <a class="btn" id="detailInquiry" href="#contact">Request a quotation</a>
    </div>
   </div>
  </section>
 
- <!-- ================= HARDWARE CATALOGUE (67 products) ================= -->
+ <!-- NEW: hardware catalogue (integrated from the standalone catalogue page) -->
  <section id="hardware">
   <div class="wrap">
    <div class="section-head">
     <div>
-     <div class="eyebrow">02 / Hardware catalogue</div>
+     <div class="eyebrow">03 / Hardware catalogue</div>
      <h2 data-i18n="hwTitle">Hardware &amp; Tools Catalogue</h2>
      <p data-i18n="hwIntro">Browse our hardware products with pictures, material descriptions and dimensions. Click a product to open its full details.</p>
     </div>
@@ -442,13 +292,12 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= ABOUT ================= -->
  <section id="about">
   <div class="wrap two-col">
    <div>
-    <div class="eyebrow">03 / Company</div>
+    <div class="eyebrow">04 / Company</div>
     <h2 data-i18n="aboutTitle">A Partner for Global Business</h2>
-    <p data-i18n="aboutText">Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery, fire-fighting equipment and hardware tools to buyers worldwide, with OEM customization and export documentation support.</p>
+    <p data-i18n="aboutText">Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery and fire-fighting equipment to buyers worldwide, with OEM customization and export documentation support.</p>
    </div>
    <div class="panel">
     <h3 data-i18n="globalTitle">Worldwide Distribution</h3>
@@ -463,12 +312,11 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= CERTIFICATIONS ================= -->
  <section id="certifications">
   <div class="wrap">
    <div class="section-head">
     <div>
-     <div class="eyebrow">04 / Compliance</div>
+     <div class="eyebrow">05 / Compliance</div>
      <h2 data-i18n="certTitle">Certifications &amp; Compliance</h2>
      <p data-i18n="certIntro">Our products and company are supported by the following registrations and certifications. Certificates are available on request.</p>
     </div>
@@ -482,11 +330,10 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= ARTICLES ================= -->
  <section id="articles">
   <div class="wrap">
    <div class="section-head">
-    <div><div class="eyebrow">05 / Knowledge centre</div>
+    <div><div class="eyebrow">06 / Knowledge centre</div>
      <h2 data-i18n="articlesTitle">Everyday Articles &amp; News</h2>
      <p data-i18n="articlesIntro">Product explainers, industry news, buying guides, company updates and practical advice.</p>
     </div>
@@ -495,11 +342,10 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= REVIEWS ================= -->
  <section id="reviews">
   <div class="wrap two-col">
    <div>
-    <div class="eyebrow">06 / Customer feedback</div>
+    <div class="eyebrow">07 / Customer feedback</div>
     <h2 data-i18n="reviewsTitle">Customer Reviews</h2>
     <p data-i18n="reviewsIntro">Read customer experiences and share your feedback about a product or service.</p>
     <div id="reviewList"></div>
@@ -519,11 +365,10 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= QUESTIONS ================= -->
  <section id="questions">
   <div class="wrap two-col">
    <div>
-    <div class="eyebrow">07 / Customer support</div>
+    <div class="eyebrow">08 / Customer support</div>
     <h2 data-i18n="questionsTitle">Product Questions &amp; Answers</h2>
     <div id="questionList"></div>
    </div>
@@ -540,10 +385,9 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= FAQ ================= -->
  <section id="faq">
   <div class="wrap">
-   <div class="eyebrow">08 / Help centre</div>
+   <div class="eyebrow">09 / Help centre</div>
    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
    <details class="faq-item"><summary>How can I request product pricing?</summary><p>Use the inquiry form or the WhatsApp buttons and tell us which product you are interested in.</p></details>
    <details class="faq-item"><summary>Can I ask about international shipping?</summary><p>Contact us with your destination country and product requirements, and we will confirm shipping options.</p></details>
@@ -552,11 +396,10 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= WHATSAPP ================= -->
  <section id="whatsapp-section">
   <div class="wrap two-col">
    <div>
-    <div class="eyebrow">09 / Direct chat</div>
+    <div class="eyebrow">10 / Direct chat</div>
     <h2 data-i18n="waTitle">WhatsApp Us Instantly</h2>
     <p data-i18n="waText">Have a question about a product, a quotation, or shipping? Tap a button below to open a WhatsApp chat. A pre-filled message helps us reply faster.</p>
     <div class="wa-buttons">
@@ -577,11 +420,10 @@ footer a:hover{color:var(--gold)}
   </div>
  </section>
 
- <!-- ================= CONTACT ================= -->
  <section id="contact">
   <div class="wrap two-col">
    <div>
-    <div class="eyebrow">10 / Get in touch</div>
+    <div class="eyebrow">11 / Get in touch</div>
     <h2 data-i18n="contactTitle">Contact Our Team</h2>
     <p data-i18n="contactIntro">Tell us what you need. Our team can help with product information, quotations and export inquiries.</p>
 
@@ -618,8 +460,7 @@ footer a:hover{color:var(--gold)}
    <p class="notice">© <span id="year"></span> Linyi Yibaiqian Trading Co., Ltd. All rights reserved.</p>
   </div>
   <div><h3>Explore</h3>
-   <p><a href="products.html">Products</a></p>
-   <p><a href="#scooters">Electric Scooters</a></p>
+   <p><a href="#products">Products</a></p>
    <p><a href="#hardware">Hardware &amp; Tools</a></p>
    <p><a href="#certifications">Certifications</a></p>
    <p><a href="#articles">Articles &amp; News</a></p>
@@ -636,7 +477,6 @@ footer a:hover{color:var(--gold)}
 
 <a class="whatsapp" id="whatsappButton" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
 
-<!-- Article modal -->
 <div class="modal" id="articleModal" role="dialog" aria-modal="true">
  <div class="modal-box">
   <div class="article-meta" id="modalMeta"></div>
@@ -646,7 +486,7 @@ footer a:hover{color:var(--gold)}
  </div>
 </div>
 
-<!-- Hardware detail modal (opens only when a product is clicked) -->
+<!-- NEW: hardware detail modal (opens only when a product is clicked) -->
 <div class="modal" id="hwModal" role="dialog" aria-modal="true">
  <div class="modal-box">
   <img id="hwDetailImage" alt="">
@@ -678,6 +518,72 @@ const COMPANY = {
 };
 
 /* ==========================================================
+   PRODUCTS — six featured products
+========================================================== */
+const products = [
+ {
+  id:1,
+  name:"Electric Motorcycle",
+  category:"Electric Motorcycles",
+  image:"images/electric-motorcycle.png",
+  description:"Electric motorcycle for daily commuting and delivery use, available with OEM customization for overseas markets.",
+  specs:"Motor power, battery capacity, range and speed configurations are available on request. Contact us for the verified specification sheet for your market.",
+  features:["OEM customization available","Export-ready packaging","Spare parts support","Sample orders accepted"],
+  inquiry:"Electric Motorcycle"
+ },
+ {
+  id:2,
+  name:"Electric Tricycle",
+  category:"Electric Tricycles",
+  image:"images/electric-tricycle.png",
+  description:"Electric tricycle for cargo and passenger transport, suited to delivery, agriculture and short-distance logistics.",
+  specs:"Cargo box or passenger body options, battery and motor configurations available on request. Contact us for verified specifications.",
+  features:["Cargo and passenger versions","OEM customization available","Export packing","After-sales parts support"],
+  inquiry:"Electric Tricycle"
+ },
+ {
+  id:3,
+  name:"X1 All-Terrain Robot Dog",
+  category:"Robot Dogs",
+  image:"images/robot-dog-x1.png",
+  description:"Quadruped robot for inspection, education and research applications across uneven terrain.",
+  specs:"Payload, battery life, sensors and control options are available on request. Contact us for the current specification sheet.",
+  features:["All-terrain mobility","Inspection and research use","Configurable sensors","Technical support available"],
+  inquiry:"X1 All-Terrain Robot Dog"
+ },
+ {
+  id:4,
+  name:"Aerial Photography Drone",
+  category:"Drones",
+  image:"images/drone.png",
+  description:"Camera drone for aerial photography, surveying and inspection work.",
+  specs:"Flight time, camera specifications and control range are available on request. Contact us for the verified specification sheet.",
+  features:["Aerial photography","Surveying and inspection use","Spare batteries and parts","Export packing"],
+  inquiry:"Aerial Photography Drone"
+ },
+ {
+  id:5,
+  name:"High-Horsepower Agricultural Tractor",
+  category:"Agricultural Machinery",
+  image:"images/agricultural-tractor.png",
+  description:"High-horsepower tractor for field preparation and farm transport, with implement compatibility options.",
+  specs:"Horsepower, drive type and implement options are available on request. Contact us for the verified specification sheet.",
+  features:["High-horsepower range","Implement compatibility","Spare parts support","Export documentation"],
+  inquiry:"High-Horsepower Agricultural Tractor"
+ },
+ {
+  id:6,
+  name:"M-Series Compressed Air Foam Fire Truck",
+  category:"Fire Trucks",
+  image:"images/fire-truck.png",
+  description:"Compressed air foam system (CAFS) fire truck for municipal and industrial fire-fighting applications.",
+  specs:"Tank capacity, pump configuration and chassis options are available on request. Contact us for the verified specification sheet.",
+  features:["Compressed air foam system","Municipal and industrial use","Chassis options","Technical documentation"],
+  inquiry:"M-Series CAFS Fire Truck"
+ }
+];
+
+/* ==========================================================
    ARTICLES
 ========================================================== */
 const articles = [
@@ -685,9 +591,9 @@ const articles = [
   category:"Buying Guide",date:"Add publication date",
   summary:"What to compare before ordering electric tricycles: battery type, cargo capacity, motor power, road regulations and spare parts availability.",
   body:"Write your full guide here. Cover battery type (lead-acid vs lithium), cargo or passenger body, motor power, charging requirements, local road regulations and the spare parts you should stock. Add your own verified product details before publishing."},
- {title:"Electric Scooters: What Buyers Should Know",
+ {title:"Electric Motorcycles: What Buyers Should Know",
   category:"Product Guide",date:"Add publication date",
-  summary:"An introduction to electric scooters, the main components, typical use cases and the questions to ask before placing an order.",
+  summary:"An introduction to electric motorcycles, the main components, typical use cases and the questions to ask before placing an order.",
   body:"Write your full article here. Explain the motor, controller, battery and charging system, typical commuting range, maintenance points and the documentation needed for export."},
  {title:"Company News and Industry Updates",
   category:"Daily News",date:"Add publication date",
@@ -699,21 +605,21 @@ const articles = [
    TRANSLATIONS
 ========================================================== */
 const translations = {
- en:{navProducts:"Products",navScooters:"Scooters",navHardware:"Hardware",navAbout:"About",navCert:"Certifications",navArticles:"Articles & News",navReviews:"Reviews",navContact:"Contact",heroEyebrow:"Linyi Yibaiqian Trading Co., Ltd. · Worldwide export",heroTitle:"Electric Mobility, Robotics & Machinery for Global Markets",heroText:"From electric scooters, motorcycles and tricycles to drones, robot dogs, agricultural tractors, fire trucks and hardware tools — export-ready equipment with OEM customization.",explore:"Explore Products",contactUs:"Contact Us",whyTitle:"Why Choose Us",whyIntro:"More than a decade of export experience, a global partner network and dedicated trade support.",stat1:"Years in export trade",stat2:"Countries & regions served",stat3:"After-sales service stations",stat4:"Dedicated trade support",aboutTitle:"A Partner for Global Business",aboutText:"Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery, fire-fighting equipment and hardware tools to buyers worldwide, with OEM customization and export documentation support.",globalTitle:"Worldwide Distribution",globalText:"We support international inquiries, product customization, shipping arrangements, export documentation and after-sales parts supply.",certTitle:"Certifications & Compliance",certIntro:"Our products and company are supported by the following registrations and certifications. Certificates are available on request.",cert1:"Customs Import & Export Registration",cert2:"CCC Quality Certification",cert3:"CE Certification",cert4:"Enterprise Credit Rating Certificate",articlesTitle:"Everyday Articles & News",articlesIntro:"Product explainers, industry news, buying guides, company updates and practical advice.",reviewsTitle:"Customer Reviews",reviewsIntro:"Read customer experiences and share your feedback about a product or service.",leaveReview:"Leave a Review",submitReview:"Submit Review",questionsTitle:"Product Questions & Answers",askQuestion:"Ask a Product Question",sendQuestion:"Send Question",faqTitle:"Frequently Asked Questions",waTitle:"WhatsApp Us Instantly",waText:"Have a question about a product, a quotation, or shipping? Tap a button below to open a WhatsApp chat. A pre-filled message helps us reply faster.",contactTitle:"Contact Our Team",contactIntro:"Tell us what you need. Our team can help with product information, quotations and export inquiries.",sendInquiry:"Send an Inquiry",hwTitle:"Hardware & Tools Catalogue",hwIntro:"Browse our hardware products with pictures, material descriptions and dimensions. Click a product to open its full details.",hwLoading:"Loading catalogue...",hwShowing:"Showing {n} of {total} hardware products",hwMaterial:"Material Description",hwSpecs:"Dimensions / Specifications",hwAsk:"Ask about this product",hwClose:"Close"},
- zh:{navProducts:"产品",navScooters:"电动摩托",navHardware:"五金产品",navAbout:"关于我们",navCert:"资质证书",navArticles:"文章与新闻",navReviews:"客户评价",navContact:"联系我们",heroEyebrow:"临沂壹佰仟进出口贸易有限公司 · 全球出口",heroTitle:"面向全球市场的电动出行、机器人及机械设备",heroText:"从电动摩托车、电动三轮车到无人机、机器狗、农用拖拉机、消防车与五金工具，提供支持 OEM 定制的出口级设备。",explore:"浏览产品",contactUs:"联系我们",whyTitle:"为什么选择我们",whyIntro:"十余年外贸经验、全球合作网络与专属外贸对接服务。",stat1:"外贸出口从业年限",stat2:"全球合作国家地区",stat3:"售后服务站点",stat4:"外贸专属对接服务",aboutTitle:"值得信赖的全球商业伙伴",aboutText:"临沂壹佰仟进出口贸易有限公司位于山东临沂，是一家面向出口的贸易公司，为全球客户提供电动出行车辆、机器人、农业机械、消防装备与五金工具，并支持 OEM 定制与出口单证服务。",globalTitle:"全球分销",globalText:"我们支持国际询盘、产品定制、运输安排、出口单证及售后配件供应。",certTitle:"资质与合规",certIntro:"公司与产品具备以下备案与认证，证书可应要求提供。",cert1:"海关进出口备案",cert2:"CCC 质量认证",cert3:"CE 认证",cert4:"企业信用评级证书",articlesTitle:"每日文章与新闻",articlesIntro:"产品介绍、行业新闻、购买指南和公司动态。",reviewsTitle:"客户评价",reviewsIntro:"阅读客户体验并分享您的反馈。",leaveReview:"发表评价",submitReview:"提交评价",questionsTitle:"产品问题与解答",askQuestion:"提出产品问题",sendQuestion:"发送问题",faqTitle:"常见问题",waTitle:"通过 WhatsApp 联系我们",waText:"对产品、报价或运输有疑问？点击下方按钮打开 WhatsApp 对话，预填信息可帮助我们更快回复。",contactTitle:"联系我们",contactIntro:"请告诉我们您的需求。我们可以提供产品信息、报价和出口咨询。",sendInquiry:"发送询价",hwTitle:"五金与工具目录",hwIntro:"浏览五金产品图片、材质说明与尺寸规格。点击产品查看完整详情。",hwLoading:"正在加载目录...",hwShowing:"显示 {n} / {total} 个五金产品",hwMaterial:"材质说明",hwSpecs:"尺寸 / 规格",hwAsk:"咨询此产品",hwClose:"关闭"},
- es:{navProducts:"Productos",navAbout:"Nosotros",navCert:"Certificaciones",navArticles:"Artículos y noticias",navReviews:"Opiniones",navContact:"Contacto",explore:"Ver productos",contactUs:"Contáctenos"},
- fr:{navProducts:"Produits",navAbout:"À propos",navCert:"Certifications",navArticles:"Articles et actualités",navReviews:"Avis",navContact:"Contact",explore:"Voir les produits",contactUs:"Nous contacter"},
- de:{navProducts:"Produkte",navAbout:"Über uns",navCert:"Zertifizierungen",navArticles:"Artikel & Nachrichten",navReviews:"Bewertungen",navContact:"Kontakt",explore:"Produkte ansehen",contactUs:"Kontakt"},
- pt:{navProducts:"Produtos",navAbout:"Sobre",navCert:"Certificações",navArticles:"Artigos e notícias",navReviews:"Avaliações",navContact:"Contato",explore:"Ver produtos",contactUs:"Fale conosco"},
- ar:{navProducts:"المنتجات",navAbout:"من نحن",navCert:"الشهادات",navArticles:"المقالات والأخبار",navReviews:"التقييمات",navContact:"اتصل بنا",explore:"استكشف المنتجات",contactUs:"اتصل بنا"},
- hi:{navProducts:"उत्पाद",navAbout:"हमारे बारे में",navCert:"प्रमाणपत्र",navArticles:"लेख और समाचार",navReviews:"समीक्षाएँ",navContact:"संपर्क",explore:"उत्पाद देखें",contactUs:"संपर्क करें"},
- ru:{navProducts:"Продукция",navAbout:"О компании",navCert:"Сертификаты",navArticles:"Статьи и новости",navReviews:"Отзывы",navContact:"Контакты",explore:"Смотреть продукцию",contactUs:"Связаться"},
- ja:{navProducts:"製品",navAbout:"会社概要",navCert:"認証",navArticles:"記事・ニュース",navReviews:"レビュー",navContact:"お問い合わせ",explore:"製品を見る",contactUs:"お問い合わせ"},
- ko:{navProducts:"제품",navAbout:"회사 소개",navCert:"인증",navArticles:"기사 및 뉴스",navReviews:"리뷰",navContact:"문의",explore:"제품 보기",contactUs:"문의하기"},
- it:{navProducts:"Prodotti",navAbout:"Chi siamo",navCert:"Certificazioni",navArticles:"Articoli e notizie",navReviews:"Recensioni",navContact:"Contatti",explore:"Scopri i prodotti",contactUs:"Contattaci"},
- nl:{navProducts:"Producten",navAbout:"Over ons",navCert:"Certificeringen",navArticles:"Artikelen en nieuws",navReviews:"Beoordelingen",navContact:"Contact",explore:"Bekijk producten",contactUs:"Contact opnemen"},
- tr:{navProducts:"Ürünler",navAbout:"Hakkımızda",navCert:"Sertifikalar",navArticles:"Makaleler ve haberler",navReviews:"Yorumlar",navContact:"İletişim",explore:"Ürünleri keşfet",contactUs:"Bize ulaşın"},
- id:{navProducts:"Produk",navAbout:"Tentang",navCert:"Sertifikasi",navArticles:"Artikel & Berita",navReviews:"Ulasan",navContact:"Kontak",explore:"Jelajahi Produk",contactUs:"Hubungi Kami"}
+ en:{navProducts:"Products",navHardware:"Hardware",navAbout:"About",navCert:"Certifications",navArticles:"Articles & News",navReviews:"Reviews",navContact:"Contact",heroEyebrow:"Linyi Yibaiqian Trading Co., Ltd. · Worldwide export",heroTitle:"Electric Mobility, Robotics & Machinery for Global Markets",heroText:"From electric motorcycles and tricycles to drones, robot dogs, agricultural tractors and fire trucks — export-ready equipment with OEM customization.",explore:"Explore Products",contactUs:"Contact Us",whyTitle:"Why Choose Us",whyIntro:"More than a decade of export experience, a global partner network and dedicated trade support.",stat1:"Years in export trade",stat2:"Countries & regions served",stat3:"After-sales service stations",stat4:"Dedicated trade support",productsTitle:"Our Products",productsIntro:"Explore our range. Select a product to request details, pricing and export information.",detailTitle:"Product Details & Specifications",aboutTitle:"A Partner for Global Business",aboutText:"Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery and fire-fighting equipment to buyers worldwide, with OEM customization and export documentation support.",globalTitle:"Worldwide Distribution",globalText:"We support international inquiries, product customization, shipping arrangements, export documentation and after-sales parts supply.",certTitle:"Certifications & Compliance",certIntro:"Our products and company are supported by the following registrations and certifications. Certificates are available on request.",cert1:"Customs Import & Export Registration",cert2:"CCC Quality Certification",cert3:"CE Certification",cert4:"Enterprise Credit Rating Certificate",articlesTitle:"Everyday Articles & News",articlesIntro:"Product explainers, industry news, buying guides, company updates and practical advice.",reviewsTitle:"Customer Reviews",reviewsIntro:"Read customer experiences and share your feedback about a product or service.",leaveReview:"Leave a Review",submitReview:"Submit Review",questionsTitle:"Product Questions & Answers",askQuestion:"Ask a Product Question",sendQuestion:"Send Question",faqTitle:"Frequently Asked Questions",waTitle:"WhatsApp Us Instantly",waText:"Have a question about a product, a quotation, or shipping? Tap a button below to open a WhatsApp chat. A pre-filled message helps us reply faster.",contactTitle:"Contact Our Team",contactIntro:"Tell us what you need. Our team can help with product information, quotations and export inquiries.",sendInquiry:"Send an Inquiry",hwTitle:"Hardware & Tools Catalogue",hwIntro:"Browse our hardware products with pictures, material descriptions and dimensions. Click a product to open its full details.",hwLoading:"Loading catalogue...",hwShowing:"Showing {n} of {total} hardware products",hwMaterial:"Material Description",hwSpecs:"Dimensions / Specifications",hwAsk:"Ask about this product",hwClose:"Close"},
+ zh:{navProducts:"产品",navHardware:"五金产品",navAbout:"关于我们",navCert:"资质证书",navArticles:"文章与新闻",navReviews:"客户评价",navContact:"联系我们",heroEyebrow:"临沂壹佰仟进出口贸易有限公司 · 全球出口",heroTitle:"面向全球市场的电动出行、机器人及机械设备",heroText:"从电动摩托车、电动三轮车到无人机、机器狗、农用拖拉机与消防车，提供支持 OEM 定制的出口级设备。",explore:"浏览产品",contactUs:"联系我们",whyTitle:"为什么选择我们",whyIntro:"十余年外贸经验、全球合作网络与专属外贸对接服务。",stat1:"外贸出口从业年限",stat2:"全球合作国家地区",stat3:"售后服务站点",stat4:"外贸专属对接服务",productsTitle:"我们的产品",productsIntro:"浏览产品并咨询详情、价格和出口信息。",detailTitle:"产品详情与规格",aboutTitle:"值得信赖的全球商业伙伴",aboutText:"临沂壹佰仟进出口贸易有限公司位于山东临沂，是一家面向出口的贸易公司，为全球客户提供电动出行车辆、机器人、农业机械与消防装备，并支持 OEM 定制与出口单证服务。",globalTitle:"全球分销",globalText:"我们支持国际询盘、产品定制、运输安排、出口单证及售后配件供应。",certTitle:"资质与合规",certIntro:"公司与产品具备以下备案与认证，证书可应要求提供。",cert1:"海关进出口备案",cert2:"CCC 质量认证",cert3:"CE 认证",cert4:"企业信用评级证书",articlesTitle:"每日文章与新闻",articlesIntro:"产品介绍、行业新闻、购买指南和公司动态。",reviewsTitle:"客户评价",reviewsIntro:"阅读客户体验并分享您的反馈。",leaveReview:"发表评价",submitReview:"提交评价",questionsTitle:"产品问题与解答",askQuestion:"提出产品问题",sendQuestion:"发送问题",faqTitle:"常见问题",waTitle:"通过 WhatsApp 联系我们",waText:"对产品、报价或运输有疑问？点击下方按钮打开 WhatsApp 对话，预填信息可帮助我们更快回复。",contactTitle:"联系我们",contactIntro:"请告诉我们您的需求。我们可以提供产品信息、报价和出口咨询。",sendInquiry:"发送询价",hwTitle:"五金与工具目录",hwIntro:"浏览五金产品图片、材质说明与尺寸规格。点击产品查看完整详情。",hwLoading:"正在加载目录...",hwShowing:"显示 {n} / {total} 个五金产品",hwMaterial:"材质说明",hwSpecs:"尺寸 / 规格",hwAsk:"咨询此产品",hwClose:"关闭"},
+ es:{navProducts:"Productos",navAbout:"Nosotros",navCert:"Certificaciones",navArticles:"Artículos y noticias",navReviews:"Opiniones",navContact:"Contacto",productsTitle:"Nuestros productos",articlesTitle:"Artículos diarios y noticias",reviewsTitle:"Opiniones de clientes",contactTitle:"Contacte con nuestro equipo",explore:"Ver productos",contactUs:"Contáctenos"},
+ fr:{navProducts:"Produits",navAbout:"À propos",navCert:"Certifications",navArticles:"Articles et actualités",navReviews:"Avis",navContact:"Contact",productsTitle:"Nos produits",articlesTitle:"Articles et actualités",reviewsTitle:"Avis clients",contactTitle:"Contactez notre équipe",explore:"Voir les produits",contactUs:"Nous contacter"},
+ de:{navProducts:"Produkte",navAbout:"Über uns",navCert:"Zertifizierungen",navArticles:"Artikel & Nachrichten",navReviews:"Bewertungen",navContact:"Kontakt",productsTitle:"Unsere Produkte",articlesTitle:"Artikel und Nachrichten",reviewsTitle:"Kundenbewertungen",contactTitle:"Kontaktieren Sie uns",explore:"Produkte ansehen",contactUs:"Kontakt"},
+ pt:{navProducts:"Produtos",navAbout:"Sobre",navCert:"Certificações",navArticles:"Artigos e notícias",navReviews:"Avaliações",navContact:"Contato",productsTitle:"Nossos produtos",articlesTitle:"Artigos e notícias",reviewsTitle:"Avaliações de clientes",contactTitle:"Fale com nossa equipe",explore:"Ver produtos",contactUs:"Fale conosco"},
+ ar:{navProducts:"المنتجات",navAbout:"من نحن",navCert:"الشهادات",navArticles:"المقالات والأخبار",navReviews:"التقييمات",navContact:"اتصل بنا",productsTitle:"منتجاتنا",articlesTitle:"المقالات والأخبار اليومية",reviewsTitle:"آراء العملاء",contactTitle:"تواصل مع فريقنا",explore:"استكشف المنتجات",contactUs:"اتصل بنا"},
+ hi:{navProducts:"उत्पाद",navAbout:"हमारे बारे में",navCert:"प्रमाणपत्र",navArticles:"लेख और समाचार",navReviews:"समीक्षाएँ",navContact:"संपर्क",productsTitle:"हमारे उत्पाद",articlesTitle:"दैनिक लेख और समाचार",reviewsTitle:"ग्राहक समीक्षाएँ",contactTitle:"हमारी टीम से संपर्क करें",explore:"उत्पाद देखें",contactUs:"संपर्क करें"},
+ ru:{navProducts:"Продукция",navAbout:"О компании",navCert:"Сертификаты",navArticles:"Статьи и новости",navReviews:"Отзывы",navContact:"Контакты",productsTitle:"Наша продукция",articlesTitle:"Статьи и новости",reviewsTitle:"Отзывы клиентов",contactTitle:"Свяжитесь с нами",explore:"Смотреть продукцию",contactUs:"Связаться"},
+ ja:{navProducts:"製品",navAbout:"会社概要",navCert:"認証",navArticles:"記事・ニュース",navReviews:"レビュー",navContact:"お問い合わせ",productsTitle:"当社の製品",articlesTitle:"日々の記事とニュース",reviewsTitle:"お客様のレビュー",contactTitle:"お問い合わせ",explore:"製品を見る",contactUs:"お問い合わせ"},
+ ko:{navProducts:"제품",navAbout:"회사 소개",navCert:"인증",navArticles:"기사 및 뉴스",navReviews:"리뷰",navContact:"문의",productsTitle:"당사 제품",articlesTitle:"일일 기사 및 뉴스",reviewsTitle:"고객 리뷰",contactTitle:"문의하기",explore:"제품 보기",contactUs:"문의하기"},
+ it:{navProducts:"Prodotti",navAbout:"Chi siamo",navCert:"Certificazioni",navArticles:"Articoli e notizie",navReviews:"Recensioni",navContact:"Contatti",productsTitle:"I nostri prodotti",articlesTitle:"Articoli e notizie",reviewsTitle:"Recensioni dei clienti",contactTitle:"Contatta il nostro team",explore:"Scopri i prodotti",contactUs:"Contattaci"},
+ nl:{navProducts:"Producten",navAbout:"Over ons",navCert:"Certificeringen",navArticles:"Artikelen en nieuws",navReviews:"Beoordelingen",navContact:"Contact",productsTitle:"Onze producten",articlesTitle:"Dagelijkse artikelen en nieuws",reviewsTitle:"Klantbeoordelingen",contactTitle:"Neem contact op",explore:"Bekijk producten",contactUs:"Contact opnemen"},
+ tr:{navProducts:"Ürünler",navAbout:"Hakkımızda",navCert:"Sertifikalar",navArticles:"Makaleler ve haberler",navReviews:"Yorumlar",navContact:"İletişim",productsTitle:"Ürünlerimiz",articlesTitle:"Günlük makaleler ve haberler",reviewsTitle:"Müşteri yorumları",contactTitle:"Ekibimizle iletişime geçin",explore:"Ürünleri keşfet",contactUs:"Bize ulaşın"},
+ id:{navProducts:"Produk",navAbout:"Tentang",navCert:"Sertifikasi",navArticles:"Artikel & Berita",navReviews:"Ulasan",navContact:"Kontak",productsTitle:"Produk Kami",articlesTitle:"Artikel dan berita harian",reviewsTitle:"Ulasan pelanggan",contactTitle:"Hubungi tim kami",explore:"Jelajahi Produk",contactUs:"Hubungi Kami"}
 };
 
 /* ---------- helpers ---------- */
@@ -725,16 +631,55 @@ function t(key){
  return (d&&d[key])||translations.en[key]||key;
 }
 
-/* ---------- scooter inquiry quick-fill ---------- */
+/* ---------- products ---------- */
+function renderProducts(filter=""){
+ const grid=document.getElementById("productGrid");
+ const q=(filter||"").toLowerCase();
+ const items=products.filter(p=>(p.name+" "+p.category).toLowerCase().includes(q));
+ grid.innerHTML=items.map(p=>`
+  <article class="card">
+   <div class="product-image">
+    ${p.image?`<img src="${p.image}" alt="${escapeHTML(p.name)}"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:``}
+    <span class="placeholder"${p.image?' style="display:none"':''}>
+      ${p.image?"Upload: "+escapeHTML(p.image):"ADD PRODUCT IMAGE"}
+    </span>
+   </div>
+   <div class="card-body">
+    <div class="tag">${escapeHTML(p.category)}</div>
+    <h3>${escapeHTML(p.name)}</h3>
+    <p>${escapeHTML(p.description)}</p>
+    <div class="card-actions">
+     <button onclick="showProduct(${p.id})">View Details</button>
+     <a class="btn btn-outline" href="#contact" onclick="selectInquiry('${p.inquiry.replace(/'/g,"")}')">Inquiry</a>
+    </div>
+   </div>
+  </article>`).join("")||'<div class="empty">No products found.</div>';
+}
+
+function showProduct(id){
+ const p=products.find(x=>x.id===id); if(!p) return;
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailIntro").textContent=p.description;
+ document.getElementById("detailSpecs").textContent=p.specs;
+ document.getElementById("detailFeatures").innerHTML=p.features.map(x=>`<li>${escapeHTML(x)}</li>`).join("");
+ document.getElementById("detailImage").innerHTML=p.image
+   ? `<img src="${p.image}" alt="${escapeHTML(p.name)}"
+        onerror="this.parentElement.innerHTML='${p.image}'">`
+   : "ADD PRODUCT IMAGE";
+ document.getElementById("detailInquiry").onclick=()=>selectInquiry(p.inquiry);
+ document.getElementById("product-detail").scrollIntoView({behavior:"smooth"});
+}
+
 function selectInquiry(name){
  const field=document.getElementById("contactProduct");
  if(field) field.value=name;
- const c=document.getElementById("contact");
- if(c) c.scrollIntoView({behavior:"smooth"});
 }
 
 /* ==========================================================
-   HARDWARE CATALOGUE — 67 products from CSV
+   HARDWARE CATALOGUE (integrated from the standalone page)
+   Loads 67 products from hardware-catalogue/catalogue_details.csv
+   Details open ONLY when a product card is clicked.
 ========================================================== */
 let hwProducts = [];
 
@@ -880,6 +825,8 @@ function renderQuestions(){
 }
 
 /* ---------- events ---------- */
+document.getElementById("productSearch").addEventListener("input",e=>renderProducts(e.target.value));
+
 document.getElementById("reviewForm").addEventListener("submit",e=>{
  e.preventDefault();
  reviews.unshift({
@@ -956,6 +903,7 @@ function setupContact(){
 /* ---------- init ---------- */
 document.getElementById("year").textContent=new Date().getFullYear();
 loadStore();
+renderProducts();
 renderArticles();
 renderReviews();
 renderQuestions();
