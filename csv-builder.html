@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Builder — catalogue_details.csv</title>
+<style>
+  :root{
+    --bg:#08111f; --panel:#101d2e; --panel2:#14243a;
+    --gold:#d8ad62; --text:#f4f6fa; --muted:#a9b5c5; --line:#263950;
+    --green:#20c875; --red:#e5484d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;line-height:1.5;font-size:14px}
+  header{padding:18px 22px;border-bottom:1px solid var(--line);
+    background:#08111fee;position:sticky;top:0;z-index:5;
+    backdrop-filter:blur(10px)}
+  h1{margin:0;font-size:20px;letter-spacing:.5px}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--muted);font-size:12px;margin-top:4px}
+  main{max-width:1500px;margin:auto;padding:20px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:14px;margin-bottom:16px}
+  button{cursor:pointer;border:0;border-radius:6px;padding:10px 16px;
+    background:var(--gold);color:#101522;font-weight:700;font:inherit}
+  button:hover{opacity:.88}
+  button.ghost{background:transparent;color:var(--gold);
+    border:1px solid var(--gold)}
+  button.danger{background:transparent;color:var(--red);
+    border:1px solid var(--red)}
+  button.go{background:var(--green);color:#062115}
+  label.file{display:inline-block;padding:10px 16px;border-radius:6px;
+    background:transparent;color:var(--gold);border:1px solid var(--gold);
+    cursor:pointer;font-weight:700}
+  label.file:hover{opacity:.88}
+  input[type=file]{display:none}
+  .hint{color:var(--muted);font-size:12px}
+  .count{color:var(--gold);font-weight:700;margin-left:auto}
+  .tablewrap{background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;overflow:auto;max-height:62vh}
+  table{width:100%;border-collapse:collapse;min-width:1050px}
+  thead th{position:sticky;top:0;background:var(--panel2);z-index:2;
+    text-align:left;padding:10px;font-size:12px;color:var(--gold);
+    text-transform:uppercase;letter-spacing:.5px;
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
+  tr:hover td{background:#0d1a2b}
+  td input,td textarea{width:100%;background:#0b1727;color:#fff;
+    border:1px solid var(--line);border-radius:5px;padding:7px 8px;
+    font:inherit;margin:0}
+  td textarea{resize:vertical;min-height:38px}
+  td input:focus,td textarea:focus{outline:1px solid var(--gold);
+    border-color:var(--gold)}
+  td.c-serial input{text-align:center;max-width:70px}
+  td.c-img input{font-family:monospace;font-size:12px}
+  td.c-del{width:46px;text-align:center}
+  td.c-del button{background:transparent;color:var(--red);
+    padding:6px 9px;font-weight:bold;border:1px solid transparent}
+  td.c-del button:hover{border-color:var(--red);border-radius:5px}
+  .preview{margin-top:16px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:14px}
+  .preview h2{margin:0 0 10px;font-size:14px;color:var(--gold);
+    text-transform:uppercase;letter-spacing:1px}
+  .preview textarea{width:100%;min-height:180px;background:#0b1727;
+    color:var(--muted);border:1px solid var(--line);border-radius:6px;
+    padding:12px;font-family:monospace;font-size:12px;white-space:pre;
+    resize:vertical}
+  .warn{color:var(--red);font-size:12px}
+  .ok{color:var(--green);font-size:12px}
+  .steps{background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:14px 18px;margin-bottom:16px;color:var(--muted)}
+  .steps b{color:var(--text)}
+  .steps ol{margin:8px 0 0;padding-left:20px}
+  .steps li{margin:4px 0}
+  code{background:#0b1727;border:1px solid var(--line);border-radius:4px;
+    padding:1px 6px;font-size:12px;color:var(--gold)}
+  @media(max-width:700px){
+    main{padding:12px}
+    .bar{padding:10px}
+    button,label.file{padding:9px 12px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>YIBAIQIAN</span> · CSV Builder</h1>
+  <div class="sub">Creates <code>catalogue_details.csv</code> with the exact headers used by the hardware catalogue on your website.</div>
+</header>
+
+<main>
+
+  <div class="steps">
+    <b>How to use:</b>
+    <ol>
+      <li>Click <b>Choose images…</b> (or <b>Choose folder…</b>) and select your product pictures — filenames are filled in automatically.</li>
+      <li>Type the <b>Product / Model</b>, <b>Material Description</b> and <b>Dimensions / Specifications</b>. Add or delete rows as needed.</li>
+      <li>Click <b>Download catalogue_details.csv</b>.</li>
+      <li>Upload that file to <code>hardware-catalogue/catalogue_details.csv</code> on your web host, next to the <code>images/</code> folder.</li>
+    </ol>
+    <div class="hint" style="margin-top:8px">Draft is saved automatically in this browser. Use <b>Import CSV</b> to continue editing a file later.</div>
+  </div>
+
+  <div class="bar">
+    <label class="file">Choose images…
+      <input id="imgPicker" type="file" accept="image/*" multiple>
+    </label>
+    <label class="file">Choose folder…
+      <input id="dirPicker" type="file" accept="image/*" multiple webkitdirectory directory>
+    </label>
+    <label class="file">Import CSV…
+      <input id="csvPicker" type="file" accept=".csv,text/csv">
+    </label>
+    <button class="ghost" id="addRow">+ Add row</button>
+    <button class="ghost" id="renumber">Renumber serials</button>
+    <button class="ghost" id="fill67">Fill to 67 rows</button>
+    <button class="danger" id="clearAll">Clear all</button>
+    <span class="count" id="count">0 rows</span>
+  </div>
+
+  <div class="tablewrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>Serial No.</th>
+          <th>Product / Model</th>
+          <th>Material Description</th>
+          <th>Dimensions / Specifications</th>
+          <th>Image file</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="bar" style="margin-top:16px">
+    <button class="go" id="download">Download catalogue_details.csv</button>
+    <button class="ghost" id="copy">Copy CSV to clipboard</button>
+    <span id="status" class="hint"></span>
+  </div>
+
+  <div class="preview">
+    <h2>Live CSV preview</h2>
+    <textarea id="preview" readonly></textarea>
+    <div id="validate" class="hint" style="margin-top:8px"></div>
+  </div>
+
+</main>
+
+<script>
+/* ============================================================
+   The five column headers your website expects — DO NOT CHANGE
+============================================================ */
+const HEADERS = [
+  "Serial No.",
+  "Product / Model",
+  "Material Description",
+  "Dimensions / Specifications",
+  "Image file"
+];
+
+const STORAGE_KEY = "ybq_csv_draft_v1";
+let rows = [];   // [{serial, name, material, dims, image}]
+
+/* ---------- small helpers ---------- */
+const escAttr = s => String(s ?? "")
+  .replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+  .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const escText = s => String(s ?? "")
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const blank = r => !r.name && !r.material && !r.dims && !r.image;
+
+const baseName = f => f.replace(/\.[^.]+$/, "");
+
+/* ============================================================
+   RENDER
+============================================================ */
+const tbody  = document.getElementById("tbody");
+const countEl = document.getElementById("count");
+const previewEl = document.getElementById("preview");
+const validateEl = document.getElementById("validate");
+const statusEl = document.getElementById("status");
+
+function renderTable(){
+  tbody.innerHTML = rows.map((r,i)=>`
+    <tr data-i="${i}">
+      <td class="c-serial"><input data-f="serial" value="${escAttr(r.serial)}" inputmode="numeric"></td>
+      <td><input data-f="name" value="${escAttr(r.name)}" placeholder="Product / Model"></td>
+      <td><textarea data-f="material" placeholder="Material Description">${escText(r.material)}</textarea></td>
+      <td><textarea data-f="dims" placeholder="Dimensions / Specifications">${escText(r.dims)}</textarea></td>
+      <td class="c-img"><input data-f="image" value="${escAttr(r.image)}" placeholder="filename.png"></td>
+      <td class="c-del"><button data-del="${i}" title="Delete row">✕</button></td>
+    </tr>
+  `).join("");
+
+  countEl.textContent = rows.length + (rows.length === 1 ? " row" : " rows");
+  updatePreview();
+}
+
+/* ---------- table input / delete (event delegation) ---------- */
+tbody.addEventListener("input", e => {
+  const field = e.target.closest("[data-f]");
+  if(!field) return;
+  const i = +field.closest("tr").dataset.i;
+  if(!rows[i]) return;
+  rows[i][field.dataset.f] = field.value;
+  updatePreview();
+  saveDraft();
+});
+
+tbody.addEventListener("click", e => {
+  const btn = e.target.closest("[data-del]");
+  if(!btn) return;
+  rows.splice(+btn.dataset.del, 1);
+  renderTable();
+  saveDraft();
+});
+
+/* ============================================================
+   CSV OUTPUT
+============================================================ */
+function csvCell(v){
+  v = String(v ?? "");
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+}
+
+function toCSV(){
+  const lines = [ HEADERS.map(csvCell).join(",") ];
+  for(const r of rows){
+    lines.push([r.serial, r.name, r.material, r.dims, r.image].map(csvCell).join(","));
+  }
+  return lines.join("\r\n");   // CRLF — Excel friendly
+}
+
+function updatePreview(){
+  const csv = toCSV();
+  previewEl.value = csv;
+
+  const missingImg = rows.filter(r => !r.image).length;
+  const missingName = rows.filter(r => !r.name).length;
+  const warns = [];
+  if(rows.length !== 67) warns.push(`⚠ ${rows.length} rows — the hardware catalogue expects 67.`);
+  if(missingImg) warns.push(`⚠ ${missingImg} row(s) have no image filename.`);
+  if(missingName) warns.push(`⚠ ${missingName} row(s) have no product name.`);
+
+  validateEl.className = warns.length ? "warn" : "ok";
+  validateEl.textContent = warns.length
+    ? warns.join("  ")
+    : "✓ Looks good — 67 rows, all required columns filled.";
+}
+
+/* ============================================================
+   DOWNLOAD / COPY
+============================================================ */
+document.getElementById("download").addEventListener("click", () => {
+  const csv = "\uFEFF" + toCSV();          // BOM → Excel shows Chinese correctly
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "catalogue_details.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+
+  statusEl.textContent = "Downloaded catalogue_details.csv — upload it to hardware-catalogue/";
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  try{
+    await navigator.clipboard.writeText(toCSV());
+    statusEl.textContent = "CSV copied to clipboard.";
+  }catch(err){
+    previewEl.select();
+    document.execCommand("copy");
+    statusEl.textContent = "CSV selected — press Ctrl/Cmd+C to copy.";
+  }
+});
+
+/* ============================================================
+   IMAGE / FOLDER PICKER
+============================================================ */
+function addImageNames(names){
+  names.sort((a,b) => a.localeCompare(b, undefined, { numeric:true }));
+  const used = new Set(rows.map(r => r.image).filter(Boolean));
+  let added = 0;
+
+  for(const fileName of names){
+    if(used.has(fileName)) continue;            // skip duplicates
+
+    let target = rows.find(r => blank(r) && !used.has(r.image));
+    if(!target){
+      target = { serial: "", name: "", material: "", dims: "", image: "" };
+      rows.push(target);
+    }
+    target.image = fileName;
+    if(!target.name) target.name = baseName(fileName);
+    if(!target.serial) target.serial = String(rows.indexOf(target) + 1);
+    used.add(fileName);
+    added++;
+  }
+
+  renderTable();
+  saveDraft();
+  statusEl.textContent = added
+    ? `Added ${added} image filename(s).`
+    : "No new image filenames found.";
+}
+
+function readPicker(input){
+  return [...(input.files || [])].map(f => f.name);
+}
+
+document.getElementById("imgPicker").addEventListener("change", e => {
+  addImageNames(readPicker(e.target));
+  e.target.value = "";
+});
+
+document.getElementById("dirPicker").addEventListener("change", e => {
+  const names = readPicker(e.target).filter(n => /\.(jpe?g|png|webp|gif|bmp)$/i.test(n));
+  addImageNames(names);
+  e.target.value = "";
+});
+
+/* ============================================================
+   IMPORT CSV  (RFC-4180 style parser, handles quotes + CRLF)
+============================================================ */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/, "");
+  const out = [];
+  let row = [], val = "", inQuotes = false;
+
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+
+    if(inQuotes){
+      if(ch === '"'){
+        if(text[i+1] === '"'){ val += '"'; i++; }
+        else inQuotes = false;
+      }else{
+        val += ch;
+      }
+    }else{
+      if(ch === '"')          inQuotes = true;
+      else if(ch === ','){    row.push(val); val = ""; }
+      else if(ch === '\n'){   row.push(val); out.push(row); row = []; val = ""; }
+      else if(ch === '\r'){   /* ignore */ }
+      else                    val += ch;
+    }
+  }
+  if(val !== "" || row.length){ row.push(val); out.push(row); }
+
+  return out.filter(r => r.some(c => String(c).trim() !== ""));
+}
+
+document.getElementById("csvPicker").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const table = parseCSV(String(reader.result));
+    if(!table.length){ statusEl.textContent = "The CSV appears to be empty."; return; }
+
+    // find header row and map column indexes by header name
+    const header = table[0].map(h => h.trim().toLowerCase());
+    const idx = name => header.indexOf(name.toLowerCase());
+
+    const cSerial = idx("Serial No.");
+    const cName   = idx("Product / Model");
+    const cMat    = idx("Material Description");
+    const cDims   = idx("Dimensions / Specifications");
+    const cImg    = idx("Image file");
+
+    if(cName === -1 && cImg === -1){
+      statusEl.textContent = "This CSV does not contain the expected headers.";
+      return;
+    }
+
+    rows = table.slice(1).map((r, i) => ({
+      serial:   cSerial > -1 ? (r[cSerial] || String(i+1)) : String(i+1),
+      name:     cName   > -1 ? (r[cName]   || "") : "",
+      material: cMat    > -1 ? (r[cMat]    || "") : "",
+      dims:     cDims   > -1 ? (r[cDims]   || "") : "",
+      image:    cImg    > -1 ? (r[cImg]    || "") : ""
+    }));
+
+    renderTable();
+    saveDraft();
+    statusEl.textContent = `Imported ${rows.length} row(s).`;
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+/* ============================================================
+   TOOLBAR ACTIONS
+============================================================ */
+document.getElementById("addRow").addEventListener("click", () => {
+  rows.push({ serial: String(rows.length + 1), name:"", material:"", dims:"", image:"" });
+  renderTable(); saveDraft();
+});
+
+document.getElementById("renumber").addEventListener("click", () => {
+  rows.forEach((r,i) => r.serial = String(i + 1));
+  renderTable(); saveDraft();
+  statusEl.textContent = "Serials renumbered 1…" + rows.length;
+});
+
+document.getElementById("fill67").addEventListener("click", () => {
+  while(rows.length < 67){
+    rows.push({ serial: String(rows.length + 1), name:"", material:"", dims:"", image:"" });
+  }
+  renderTable(); saveDraft();
+  statusEl.textContent = "Ready for 67 products.";
+});
+
+document.getElementById("clearAll").addEventListener("click", () => {
+  if(!confirm("Delete all rows? This cannot be undone.")) return;
+  rows = [];
+  makeBlankRows(67);
+  renderTable(); saveDraft();
+  statusEl.textContent = "Cleared.";
+});
+
+/* ============================================================
+   DRAFT STORAGE
+============================================================ */
+function saveDraft(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); }catch(e){}
+}
+
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const data = JSON.parse(raw);
+    if(!Array.isArray(data) || !data.length) return false;
+    rows = data.map(r => ({
+      serial:   String(r.serial   ?? ""),
+      name:     String(r.name     ?? ""),
+      material: String(r.material ?? ""),
+      dims:     String(r.dims     ?? ""),
+      image:    String(r.image    ?? "")
+    }));
+    return true;
+  }catch(e){ return false; }
+}
+
+function makeBlankRows(n){
+  rows = [];
+  for(let i = 1; i <= n; i++){
+    rows.push({ serial: String(i), name:"", material:"", dims:"", image:"" });
+  }
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+if(!loadDraft()) makeBlankRows(67);
+renderTable();
+</script>
+</body>
+</html>
