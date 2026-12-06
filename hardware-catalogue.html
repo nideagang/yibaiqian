@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yibaiqian | Hardware Product Catalogue</title>
-
+<meta name="description" content="Browse Yibaiqian's 67 hardware and professional tool products.">
 <style>
 :root {
   --bg:#08111f;
@@ -31,9 +31,7 @@ header a { color:var(--gold); text-decoration:none; }
 .wrap { max-width:1200px; margin:auto; padding:25px; }
 h1 { color:var(--gold); }
 p { color:var(--muted); }
-.controls {
-  display:flex; gap:12px; margin:25px 0;
-}
+.controls { display:flex; gap:12px; margin:25px 0; }
 input {
   width:100%; padding:13px;
   background:var(--panel); color:white;
@@ -66,10 +64,12 @@ button {
   border:0; border-radius:5px;
   cursor:pointer; font-weight:bold;
 }
+button:hover { opacity:.85; }
 .modal {
   display:none; position:fixed; inset:0;
   background:#000d; padding:20px;
   align-items:center; justify-content:center;
+  z-index:1000;
 }
 .modal-box {
   background:var(--panel);
@@ -84,12 +84,15 @@ button {
   object-fit:contain; background:#14243a;
 }
 .details { white-space:pre-line; color:var(--muted); }
+.inquiry { color:var(--gold); }
+.status { color:var(--muted); margin:20px 0; }
 @media(max-width:800px) {
   .grid { grid-template-columns:repeat(2,1fr); }
 }
 @media(max-width:550px) {
   .grid { grid-template-columns:1fr; }
   .controls { flex-direction:column; }
+  .wrap { padding:18px; }
 }
 </style>
 </head>
@@ -108,7 +111,7 @@ button {
       placeholder="Search product, model, material or specification...">
   </div>
 
-  <p id="count">Loading catalogue...</p>
+  <p id="count" class="status">Loading 67 products...</p>
   <div class="grid" id="products"></div>
 </main>
 
@@ -124,9 +127,8 @@ button {
     <div class="details" id="detailSpecs"></div>
 
     <p>
-      <a id="inquiryLink" href="#"
-         style="color:#d8ad62">
-        Ask about this product
+      <a id="inquiryLink" class="inquiry" href="#" target="_blank">
+        Ask about this product on WhatsApp
       </a>
     </p>
 
@@ -164,15 +166,22 @@ function loadProducts() {
     skipEmptyLines:true,
 
     complete:function(result) {
-      products = result.data.map((row, index) => ({
-        id: row["Serial No."] || index + 1,
-        name: row["Product / Model"] || "Product",
-        description: row["Material Description"] || "",
-        specs: row["Dimensions / Specifications"] || "",
-        image: imagePath(row["Image file"] || "")
-      }));
+      products = result.data
+        .filter(row => row["Product / Model"])
+        .map((row, index) => ({
+          id: row["Serial No."] || index + 1,
+          name: row["Product / Model"],
+          description: row["Material Description"] || "",
+          specs: row["Dimensions / Specifications"] || "",
+          image: imagePath(row["Image file"] || "")
+        }));
 
       renderProducts();
+
+      if (products.length === 0) {
+        document.getElementById("count").textContent =
+          "No products found. Please check your CSV file.";
+      }
     },
 
     error:function(error) {
@@ -196,27 +205,23 @@ function renderProducts() {
     "Showing " + list.length + " of " + products.length + " products";
 
   document.getElementById("products").innerHTML =
-    list.map((p, index) => `
+    list.map(p => `
       <article class="card">
         <img src="${safe(p.image)}"
           alt="${safe(p.name)}"
           loading="lazy"
-          onerror="this.alt='Picture unavailable'">
+          onerror="this.alt='Picture unavailable';this.style.background='#263950'">
 
         <div class="body">
           <small>PRODUCT ${safe(p.id)}</small>
           <h3>${safe(p.name)}</h3>
           <p>${safe(p.description)}</p>
-          <button onclick="showDetails(${indexOfProduct(p)})">
+          <button onclick="showDetails(${products.indexOf(p)})">
             Full Details
           </button>
         </div>
       </article>
     `).join("");
-}
-
-function indexOfProduct(p) {
-  return products.indexOf(p);
 }
 
 function showDetails(index) {
@@ -252,6 +257,10 @@ document.getElementById("modal")
   .addEventListener("click", event => {
     if (event.target.id === "modal") closeDetails();
   });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeDetails();
+});
 
 loadProducts();
 </script>
