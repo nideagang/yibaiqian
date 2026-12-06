@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yibaiqian | Hardware Product Catalogue</title>
+
+<style>
+:root {
+  --bg:#08111f;
+  --panel:#101d2e;
+  --gold:#d8ad62;
+  --text:#f4f6fa;
+  --muted:#a9b5c5;
+  --line:#263950;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px;
+  border-bottom:1px solid var(--line);
+  background:#08111f;
+}
+header a { color:var(--gold); text-decoration:none; }
+.wrap { max-width:1200px; margin:auto; padding:25px; }
+h1 { color:var(--gold); }
+p { color:var(--muted); }
+.controls {
+  display:flex; gap:12px; margin:25px 0;
+}
+input {
+  width:100%; padding:13px;
+  background:var(--panel); color:white;
+  border:1px solid var(--line); border-radius:6px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.card img {
+  width:100%; height:230px;
+  object-fit:contain;
+  background:#14243a;
+  padding:8px;
+}
+.body { padding:18px; }
+.body h3 { color:var(--gold); }
+.body p { font-size:14px; white-space:pre-line; }
+button {
+  padding:11px 16px;
+  background:var(--gold);
+  color:#101522;
+  border:0; border-radius:5px;
+  cursor:pointer; font-weight:bold;
+}
+.modal {
+  display:none; position:fixed; inset:0;
+  background:#000d; padding:20px;
+  align-items:center; justify-content:center;
+}
+.modal-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:24px;
+  max-width:750px; width:100%;
+  max-height:90vh; overflow:auto;
+}
+.modal-box img {
+  width:100%; max-height:350px;
+  object-fit:contain; background:#14243a;
+}
+.details { white-space:pre-line; color:var(--muted); }
+@media(max-width:800px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:550px) {
+  .grid { grid-template-columns:1fr; }
+  .controls { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <a href="index.html">← Back to Yibaiqian Global</a>
+</header>
+
+<main class="wrap">
+  <h1>Hardware & Tools Catalogue</h1>
+  <p>Browse our products, pictures, material descriptions and dimensions.</p>
+
+  <div class="controls">
+    <input id="search" type="search"
+      placeholder="Search product, model, material or specification...">
+  </div>
+
+  <p id="count">Loading catalogue...</p>
+  <div class="grid" id="products"></div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <img id="detailImage" alt="">
+    <h2 id="detailName"></h2>
+
+    <h3>Material Description</h3>
+    <div class="details" id="detailDescription"></div>
+
+    <h3>Dimensions / Specifications</h3>
+    <div class="details" id="detailSpecs"></div>
+
+    <p>
+      <a id="inquiryLink" href="#"
+         style="color:#d8ad62">
+        Ask about this product
+      </a>
+    </p>
+
+    <button onclick="closeDetails()">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+<script>
+let products = [];
+
+function safe(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+function imagePath(value) {
+  let path = String(value || "").replace(/\\/g, "/");
+  path = path.replace(/^\.?\//, "");
+
+  if (path.startsWith("images/")) {
+    return "hardware-catalogue/" + path;
+  }
+
+  return "hardware-catalogue/images/" + path;
+}
+
+function loadProducts() {
+  Papa.parse("hardware-catalogue/catalogue_details.csv", {
+    download:true,
+    header:true,
+    skipEmptyLines:true,
+
+    complete:function(result) {
+      products = result.data.map((row, index) => ({
+        id: row["Serial No."] || index + 1,
+        name: row["Product / Model"] || "Product",
+        description: row["Material Description"] || "",
+        specs: row["Dimensions / Specifications"] || "",
+        image: imagePath(row["Image file"] || "")
+      }));
+
+      renderProducts();
+    },
+
+    error:function(error) {
+      document.getElementById("count").textContent =
+        "Could not load catalogue. Please check the CSV file.";
+      console.error(error);
+    }
+  });
+}
+
+function renderProducts() {
+  const query = document.getElementById("search")
+    .value.toLowerCase();
+
+  const list = products.filter(p =>
+    (p.name + " " + p.description + " " + p.specs)
+      .toLowerCase().includes(query)
+  );
+
+  document.getElementById("count").textContent =
+    "Showing " + list.length + " of " + products.length + " products";
+
+  document.getElementById("products").innerHTML =
+    list.map((p, index) => `
+      <article class="card">
+        <img src="${safe(p.image)}"
+          alt="${safe(p.name)}"
+          loading="lazy"
+          onerror="this.alt='Picture unavailable'">
+
+        <div class="body">
+          <small>PRODUCT ${safe(p.id)}</small>
+          <h3>${safe(p.name)}</h3>
+          <p>${safe(p.description)}</p>
+          <button onclick="showDetails(${indexOfProduct(p)})">
+            Full Details
+          </button>
+        </div>
+      </article>
+    `).join("");
+}
+
+function indexOfProduct(p) {
+  return products.indexOf(p);
+}
+
+function showDetails(index) {
+  const p = products[index];
+  if (!p) return;
+
+  document.getElementById("detailImage").src = p.image;
+  document.getElementById("detailImage").alt = p.name;
+  document.getElementById("detailName").textContent = p.name;
+  document.getElementById("detailDescription").textContent =
+    p.description || "Not specified in catalogue.";
+  document.getElementById("detailSpecs").textContent =
+    p.specs || "Not specified in catalogue.";
+
+  const message = encodeURIComponent(
+    "Hello, I would like information about " + p.name
+  );
+
+  document.getElementById("inquiryLink").href =
+    "https://wa.me/8615192931319?text=" + message;
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeDetails() {
+  document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderProducts);
+
+document.getElementById("modal")
+  .addEventListener("click", event => {
+    if (event.target.id === "modal") closeDetails();
+  });
+
+loadProducts();
+</script>
+</body>
+</html>
