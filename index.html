@@ -93,43 +93,60 @@ footer a:hover{color:var(--gold)}
 .notice{font-size:12px;color:#8291a4}
 .empty{border:1px dashed var(--line);padding:25px;border-radius:8px;color:var(--muted)}
 
-/* --- NEW: stats --- */
+/* --- stats --- */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   padding:24px;text-align:center}
 .stat-num{font-size:34px;font-weight:800;color:var(--gold);line-height:1.1}
 .stat p{margin:8px 0 0;font-size:14px}
 
-/* --- NEW: certifications --- */
+/* --- certifications --- */
 .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .cert{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   padding:26px 18px;text-align:center;font-weight:bold;font-size:15px}
 .cert span{display:block;font-size:12px;font-weight:normal;color:var(--muted);margin-top:6px}
 
-/* --- NEW: detail image --- */
+/* --- detail image --- */
 .detail-image{height:200px;background:var(--panel2);border-radius:8px;
   overflow:hidden;display:flex;align-items:center;justify-content:center;
   margin-bottom:16px;color:#8395aa;font-size:12px}
 .detail-image img{width:100%;height:100%;object-fit:cover}
 
-/* --- NEW: whatsapp section --- */
+/* --- whatsapp section --- */
 .wa-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
 .btn-wa{background:var(--green);color:#062115}
 .btn-wa2{background:transparent;color:var(--green);border:1px solid var(--green)}
 
-/* --- NEW: contact list --- */
+/* --- contact list --- */
 .contact-item{margin:14px 0}
 .contact-item strong{display:block;font-size:11px;color:var(--gold);
   text-transform:uppercase;letter-spacing:1px}
 .contact-item a:hover{color:var(--gold)}
 
-/* --- NEW: article modal --- */
+/* --- article modal --- */
 .modal{position:fixed;inset:0;background:#000b;display:none;z-index:60;
   align-items:center;justify-content:center;padding:20px}
 .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;
   max-width:640px;width:100%;padding:28px;max-height:80vh;overflow:auto}
 .modal-box h3{margin-top:0;font-size:23px}
 .modal-close{margin-top:18px}
+
+/* --- NEW: hardware tools gallery --- */
+.tool-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:15px}
+.tool-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;
+  display:flex;flex-direction:column}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tool-card img{width:100%;height:160px;object-fit:cover;display:block;
+  background:var(--panel2)}
+.tool-card .tool-label{padding:10px;font-size:12px;text-align:center;color:var(--muted)}
+.tool-lightbox{position:fixed;inset:0;background:#000d;z-index:70;display:none;
+  align-items:center;justify-content:center;padding:20px;cursor:pointer}
+.tool-lightbox img{max-width:90vw;max-height:90vh;border-radius:8px;
+  box-shadow:0 10px 40px #000}
+.tool-lightbox .lb-close{position:absolute;top:20px;right:30px;color:#fff;
+  font-size:34px;line-height:1;font-weight:bold;cursor:pointer}
 
 @media(max-width:800px){
  .hero-inner,.two-col{grid-template-columns:1fr}
@@ -153,13 +170,9 @@ footer a:hover{color:var(--gold)}
   <a class="logo" href="#"><span>YIBAIQIAN</span> GLOBAL</a>
   <nav>
    <a href="#products" data-i18n="navProducts">Products</a>
-    <a href="hardware-catalogue.html">
-Hardware & Tools
-</a>
-<a class="btn" href="hardware-catalogue.html">
-Explore Hardware Catalogue
-</a>
-    <a href="#about" data-i18n="navAbout">About</a>
+   <a href="#hardware-tools">Hardware &amp; Tools</a>
+   <a class="btn" href="#hardware-tools">Explore Hardware Catalogue</a>
+   <a href="#about" data-i18n="navAbout">About</a>
    <a href="#certifications" data-i18n="navCert">Certifications</a>
    <a href="#articles" data-i18n="navArticles">Articles &amp; News</a>
    <a href="#reviews" data-i18n="navReviews">Reviews</a>
@@ -193,7 +206,7 @@ Explore Hardware Catalogue
     <h1 data-i18n="heroTitle">Electric Mobility, Robotics &amp; Machinery for Global Markets</h1>
     <p data-i18n="heroText">From electric motorcycles and tricycles to drones, robot dogs, agricultural tractors and fire trucks — export-ready equipment with OEM customization.</p>
     <a class="btn" href="#products" data-i18n="explore">Explore Products</a>
-    <a class="btn btn-outline" href="#contact" data-i18n="contactUs">Contact Us</a>
+    <a class="btn btn-outline" href="#hardware-tools">Hardware &amp; Tools</a>
    </div>
    <div class="hero-art">
     <img src="images/hero.png" alt="Yibaiqian export products"
@@ -203,7 +216,7 @@ Explore Hardware Catalogue
   </div>
  </div>
 
- <!-- NEW: company stats (from the Chinese homepage) -->
+ <!-- Company stats -->
  <section id="why">
   <div class="wrap">
    <div class="section-head">
@@ -232,6 +245,21 @@ Explore Hardware Catalogue
     <input id="productSearch" style="max-width:260px" placeholder="Search products..." aria-label="Search products">
    </div>
    <div class="grid" id="productGrid"></div>
+  </div>
+ </section>
+
+ <!-- NEW: Hardware & Tools gallery section -->
+ <section id="hardware-tools">
+  <div class="wrap">
+   <div class="section-head">
+    <div>
+     <div class="eyebrow">01b / Hardware &amp; Tools</div>
+     <h2>Hexagon Wrench Series &amp; Tool Catalogue</h2>
+     <p>Explore our full hardware tools range — including the SW01–SW07 hexagon wrench series. Click any image to view it enlarged. Contact us for the full catalogue and export pricing.</p>
+    </div>
+    <a class="btn" href="#contact">Request Catalogue</a>
+   </div>
+   <div class="tool-gallery" id="toolGallery"></div>
   </div>
  </section>
 
@@ -277,7 +305,6 @@ Explore Hardware Catalogue
   </div>
  </section>
 
- <!-- NEW: certifications from the Chinese homepage -->
  <section id="certifications">
   <div class="wrap">
    <div class="section-head">
@@ -362,7 +389,6 @@ Explore Hardware Catalogue
   </div>
  </section>
 
- <!-- NEW: dedicated WhatsApp section -->
  <section id="whatsapp-section">
   <div class="wrap two-col">
    <div>
@@ -428,6 +454,7 @@ Explore Hardware Catalogue
   </div>
   <div><h3>Explore</h3>
    <p><a href="#products">Products</a></p>
+   <p><a href="#hardware-tools">Hardware &amp; Tools</a></p>
    <p><a href="#certifications">Certifications</a></p>
    <p><a href="#articles">Articles &amp; News</a></p>
    <p><a href="#reviews">Reviews</a></p>
@@ -443,7 +470,7 @@ Explore Hardware Catalogue
 
 <a class="whatsapp" id="whatsappButton" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
 
-<!-- NEW: article modal -->
+<!-- Article modal -->
 <div class="modal" id="articleModal" role="dialog" aria-modal="true">
  <div class="modal-box">
   <div class="article-meta" id="modalMeta"></div>
@@ -453,106 +480,81 @@ Explore Hardware Catalogue
  </div>
 </div>
 
+<!-- NEW: Hardware tool lightbox -->
+<div class="tool-lightbox" id="toolLightbox" onclick="closeToolLightbox(event)">
+  <span class="lb-close" onclick="closeToolLightbox(event)">×</span>
+  <img id="toolLightboxImg" src="" alt="Tool preview">
+</div>
+
 <script>
 /* ==========================================================
-   COMPANY DETAILS — real contact information (unchanged)
+   COMPANY DETAILS
 ========================================================== */
 const COMPANY = {
   name: "Linyi Yibaiqian Trading Co., Ltd.",
   email: "postmaster@yibaiqian.ltd",
-  whatsapp: "8615192931319",     // 151 9293 1319 (digits only)
-  whatsapp2: "8618265911387",    // 182 6591 1387 (digits only)
+  whatsapp: "8615192931319",
+  whatsapp2: "8618265911387",
   address: "Room 509, Chuangye Building, Beiyuan Road, Lanshan District, Linyi City, Shandong Province",
   hours: "Monday–Sunday 9:00–18:00"
 };
 
 /* ==========================================================
-   PRODUCTS — six real products from the company catalogue.
-   Upload the matching image files into /images/ (see notes).
+   PRODUCTS
 ========================================================== */
 const products = [
- {
-  id:1,
-  name:"Electric Motorcycle",
-  category:"Electric Motorcycles",
-  image:"images/electric-motorcycle.png",
-  description:"Electric motorcycle for daily commuting and delivery use, available with OEM customization for overseas markets.",
-  specs:"Motor power, battery capacity, range and speed configurations are available on request. Contact us for the verified specification sheet for your market.",
-  features:["OEM customization available","Export-ready packaging","Spare parts support","Sample orders accepted"],
-  inquiry:"Electric Motorcycle"
- },
- {
-  id:2,
-  name:"Electric Tricycle",
-  category:"Electric Tricycles",
-  image:"images/electric-tricycle.png",
-  description:"Electric tricycle for cargo and passenger transport, suited to delivery, agriculture and short-distance logistics.",
-  specs:"Cargo box or passenger body options, battery and motor configurations available on request. Contact us for verified specifications.",
-  features:["Cargo and passenger versions","OEM customization available","Export packing","After-sales parts support"],
-  inquiry:"Electric Tricycle"
- },
- {
-  id:3,
-  name:"X1 All-Terrain Robot Dog",
-  category:"Robot Dogs",
-  image:"images/robot-dog-x1.png",
-  description:"Quadruped robot for inspection, education and research applications across uneven terrain.",
-  specs:"Payload, battery life, sensors and control options are available on request. Contact us for the current specification sheet.",
-  features:["All-terrain mobility","Inspection and research use","Configurable sensors","Technical support available"],
-  inquiry:"X1 All-Terrain Robot Dog"
- },
- {
-  id:4,
-  name:"Aerial Photography Drone",
-  category:"Drones",
-  image:"images/drone.png",
-  description:"Camera drone for aerial photography, surveying and inspection work.",
-  specs:"Flight time, camera specifications and control range are available on request. Contact us for the verified specification sheet.",
-  features:["Aerial photography","Surveying and inspection use","Spare batteries and parts","Export packing"],
-  inquiry:"Aerial Photography Drone"
- },
- {
-  id:5,
-  name:"High-Horsepower Agricultural Tractor",
-  category:"Agricultural Machinery",
-  image:"images/agricultural-tractor.png",
-  description:"High-horsepower tractor for field preparation and farm transport, with implement compatibility options.",
-  specs:"Horsepower, drive type and implement options are available on request. Contact us for the verified specification sheet.",
-  features:["High-horsepower range","Implement compatibility","Spare parts support","Export documentation"],
-  inquiry:"High-Horsepower Agricultural Tractor"
- },
- {
-  id:6,
-  name:"M-Series Compressed Air Foam Fire Truck",
-  category:"Fire Trucks",
-  image:"images/fire-truck.png",
-  description:"Compressed air foam system (CAFS) fire truck for municipal and industrial fire-fighting applications.",
-  specs:"Tank capacity, pump configuration and chassis options are available on request. Contact us for the verified specification sheet.",
-  features:["Compressed air foam system","Municipal and industrial use","Chassis options","Technical documentation"],
-  inquiry:"M-Series CAFS Fire Truck"
- }
+ {id:1,name:"Electric Motorcycle",category:"Electric Motorcycles",image:"images/electric-motorcycle.png",description:"Electric motorcycle for daily commuting and delivery use, available with OEM customization for overseas markets.",specs:"Motor power, battery capacity, range and speed configurations are available on request. Contact us for the verified specification sheet for your market.",features:["OEM customization available","Export-ready packaging","Spare parts support","Sample orders accepted"],inquiry:"Electric Motorcycle"},
+ {id:2,name:"Electric Tricycle",category:"Electric Tricycles",image:"images/electric-tricycle.png",description:"Electric tricycle for cargo and passenger transport, suited to delivery, agriculture and short-distance logistics.",specs:"Cargo box or passenger body options, battery and motor configurations available on request. Contact us for verified specifications.",features:["Cargo and passenger versions","OEM customization available","Export packing","After-sales parts support"],inquiry:"Electric Tricycle"},
+ {id:3,name:"X1 All-Terrain Robot Dog",category:"Robot Dogs",image:"images/robot-dog-x1.png",description:"Quadruped robot for inspection, education and research applications across uneven terrain.",specs:"Payload, battery life, sensors and control options are available on request. Contact us for the current specification sheet.",features:["All-terrain mobility","Inspection and research use","Configurable sensors","Technical support available"],inquiry:"X1 All-Terrain Robot Dog"},
+ {id:4,name:"Aerial Photography Drone",category:"Drones",image:"images/drone.png",description:"Camera drone for aerial photography, surveying and inspection work.",specs:"Flight time, camera specifications and control range are available on request. Contact us for the verified specification sheet.",features:["Aerial photography","Surveying and inspection use","Spare batteries and parts","Export packing"],inquiry:"Aerial Photography Drone"},
+ {id:5,name:"High-Horsepower Agricultural Tractor",category:"Agricultural Machinery",image:"images/agricultural-tractor.png",description:"High-horsepower tractor for field preparation and farm transport, with implement compatibility options.",specs:"Horsepower, drive type and implement options are available on request. Contact us for the verified specification sheet.",features:["High-horsepower range","Implement compatibility","Spare parts support","Export documentation"],inquiry:"High-Horsepower Agricultural Tractor"},
+ {id:6,name:"M-Series Compressed Air Foam Fire Truck",category:"Fire Trucks",image:"images/fire-truck.png",description:"Compressed air foam system (CAFS) fire truck for municipal and industrial fire-fighting applications.",specs:"Tank capacity, pump configuration and chassis options are available on request. Contact us for the verified specification sheet.",features:["Compressed air foam system","Municipal and industrial use","Chassis options","Technical documentation"],inquiry:"M-Series CAFS Fire Truck"}
 ];
 
 /* ==========================================================
-   ARTICLES AND DAILY NEWS
+   ARTICLES
 ========================================================== */
 const articles = [
- {title:"How to Choose an Electric Tricycle for Your Market",
-  category:"Buying Guide",date:"Add publication date",
-  summary:"What to compare before ordering electric tricycles: battery type, cargo capacity, motor power, road regulations and spare parts availability.",
-  body:"Write your full guide here. Cover battery type (lead-acid vs lithium), cargo or passenger body, motor power, charging requirements, local road regulations and the spare parts you should stock. Add your own verified product details before publishing."},
- {title:"Electric Motorcycles: What Buyers Should Know",
-  category:"Product Guide",date:"Add publication date",
-  summary:"An introduction to electric motorcycles, the main components, typical use cases and the questions to ask before placing an order.",
-  body:"Write your full article here. Explain the motor, controller, battery and charging system, typical commuting range, maintenance points and the documentation needed for export."},
- {title:"Company News and Industry Updates",
-  category:"Daily News",date:"Add publication date",
-  summary:"Company announcements, new product releases and relevant developments in electric mobility, robotics and agricultural machinery.",
-  body:"Write your news article here. Include the publication date and verify all facts before publishing."}
+ {title:"How to Choose an Electric Tricycle for Your Market",category:"Buying Guide",date:"Add publication date",summary:"What to compare before ordering electric tricycles: battery type, cargo capacity, motor power, road regulations and spare parts availability.",body:"Write your full guide here. Cover battery type (lead-acid vs lithium), cargo or passenger body, motor power, charging requirements, local road regulations and the spare parts you should stock. Add your own verified product details before publishing."},
+ {title:"Electric Motorcycles: What Buyers Should Know",category:"Product Guide",date:"Add publication date",summary:"An introduction to electric motorcycles, the main components, typical use cases and the questions to ask before placing an order.",body:"Write your full article here. Explain the motor, controller, battery and charging system, typical commuting range, maintenance points and the documentation needed for export."},
+ {title:"Company News and Industry Updates",category:"Daily News",date:"Add publication date",summary:"Company announcements, new product releases and relevant developments in electric mobility, robotics and agricultural machinery.",body:"Write your news article here. Include the publication date and verify all facts before publishing."}
 ];
 
 /* ==========================================================
-   TRANSLATIONS (interface only — product text is English)
+   NEW: HARDWARE TOOLS (61 images: tool1 (1).jpg … tool1 (61).jpg)
+========================================================== */
+const TOOL_COUNT = 61;
+// Build URL-encoded filenames to be safe on GitHub Pages
+const toolImages = Array.from({length: TOOL_COUNT}, (_, i) => {
+  const n = i + 1;
+  return `images/tool1%20(${n}).jpg`;
+});
+
+function renderToolGallery(){
+  const gallery = document.getElementById("toolGallery");
+  if (!gallery) return;
+  gallery.innerHTML = toolImages.map((src, i) => `
+    <div class="tool-card" onclick="openToolLightbox('${src}', ${i+1})">
+      <img src="${src}" alt="Hardware tool ${i+1}" loading="lazy"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="tool-label">Tool ${i+1}</span>
+    </div>
+  `).join("");
+}
+
+function openToolLightbox(src, n){
+  const lb = document.getElementById("toolLightbox");
+  document.getElementById("toolLightboxImg").src = src;
+  document.getElementById("toolLightboxImg").alt = "Hardware tool " + n;
+  lb.style.display = "flex";
+}
+function closeToolLightbox(e){
+  if (e.target.closest && e.target.closest("img")) return; // don't close when clicking image
+  document.getElementById("toolLightbox").style.display = "none";
+}
+
+/* ==========================================================
+   TRANSLATIONS
 ========================================================== */
 const translations = {
  en:{navProducts:"Products",navAbout:"About",navCert:"Certifications",navArticles:"Articles & News",navReviews:"Reviews",navContact:"Contact",heroEyebrow:"Linyi Yibaiqian Trading Co., Ltd. · Worldwide export",heroTitle:"Electric Mobility, Robotics & Machinery for Global Markets",heroText:"From electric motorcycles and tricycles to drones, robot dogs, agricultural tractors and fire trucks — export-ready equipment with OEM customization.",explore:"Explore Products",contactUs:"Contact Us",whyTitle:"Why Choose Us",whyIntro:"More than a decade of export experience, a global partner network and dedicated trade support.",stat1:"Years in export trade",stat2:"Countries & regions served",stat3:"After-sales service stations",stat4:"Dedicated trade support",productsTitle:"Our Products",productsIntro:"Explore our range. Select a product to request details, pricing and export information.",detailTitle:"Product Details & Specifications",aboutTitle:"A Partner for Global Business",aboutText:"Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery and fire-fighting equipment to buyers worldwide, with OEM customization and export documentation support.",globalTitle:"Worldwide Distribution",globalText:"We support international inquiries, product customization, shipping arrangements, export documentation and after-sales parts supply.",certTitle:"Certifications & Compliance",certIntro:"Our products and company are supported by the following registrations and certifications. Certificates are available on request.",cert1:"Customs Import & Export Registration",cert2:"CCC Quality Certification",cert3:"CE Certification",cert4:"Enterprise Credit Rating Certificate",articlesTitle:"Everyday Articles & News",articlesIntro:"Product explainers, industry news, buying guides, company updates and practical advice.",reviewsTitle:"Customer Reviews",reviewsIntro:"Read customer experiences and share your feedback about a product or service.",leaveReview:"Leave a Review",submitReview:"Submit Review",questionsTitle:"Product Questions & Answers",askQuestion:"Ask a Product Question",sendQuestion:"Send Question",faqTitle:"Frequently Asked Questions",waTitle:"WhatsApp Us Instantly",waText:"Have a question about a product, a quotation, or shipping? Tap a button below to open a WhatsApp chat. A pre-filled message helps us reply faster.",contactTitle:"Contact Our Team",contactIntro:"Tell us what you need. Our team can help with product information, quotations and export inquiries.",sendInquiry:"Send an Inquiry"},
@@ -645,7 +647,7 @@ document.getElementById("articleModal").addEventListener("click",e=>{
  if(e.target.id==="articleModal") e.target.style.display="none";
 });
 
-/* ---------- reviews & questions (stored in browser) ---------- */
+/* ---------- reviews & questions ---------- */
 let reviews=[], questions=[];
 
 function loadStore(){
@@ -752,6 +754,7 @@ function setupContact(){
 document.getElementById("year").textContent=new Date().getFullYear();
 loadStore();
 renderProducts();
+renderToolGallery();   // NEW
 renderArticles();
 renderReviews();
 renderQuestions();
