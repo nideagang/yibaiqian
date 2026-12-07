@@ -1,1 +1,7 @@
-
+<div class="about-image" style="margin-top: 35px; text-align: center;">
+    <img
+        src="images/company-photo.jpg"
+        alt="Yibaiqian Company"
+        style="width: 100%; max-width: 1000px; height: auto; border-radius: 12px;"
+    >
+</div>
