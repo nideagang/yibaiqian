@@ -4,3 +4,5 @@ git commit -m "Upload product website"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 git push -u origin main
+seite init mysite --title "My Site" --deploy-target github-pages
+cd mysite
