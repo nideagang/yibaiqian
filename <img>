@@ -1,3 +1,51 @@
 <img src="https://yibaiqian.ltd/images/homepage.jpg"
      alt="Homepage Image"
      style="width:100%; height:auto;">
+<div class="hero-image">
+    <img
+        src="https://yibaiqian.ltd/wp-content/uploads/your-image.jpg"
+        alt="Yibaiqian Global Electric Vehicles and Machinery"
+        loading="eager"
+    >
+</div>
+
+<style>
+.hero-image {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+</style>
+<div class="hero-image">
+    <img
+        src="https://yibaiqian.ltd/wp-content/uploads/your-image.jpg"
+        alt="Yibaiqian Global Electric Vehicles and Machinery"
+        loading="eager"
+    >
+</div>
+
+<style>
+.hero-image {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+</style>
