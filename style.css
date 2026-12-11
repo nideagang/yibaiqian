@@ -1,235 +1,433 @@
 
-/* ===== GENERAL SECTIONS ===== */
+/* =========================================
+   YIBAIQIAN GLOBAL
+   Alibaba-inspired B2B marketplace theme
+========================================= */
 
-.customer-marketplace,
-.company-section,
-.company-details {
-  width: 92%;
-  max-width: 1440px;
-  margin: 55px auto;
+:root {
+  --orange: #ff6a00;
+  --orange-dark: #e85d00;
+  --navy: #263746;
+  --text: #222;
+  --muted: #666;
+  --border: #e8e8e8;
+  --background: #f5f6f7;
+  --white: #fff;
+  --radius: 10px;
 }
 
-.section-heading {
-  text-align: center;
-  margin-bottom: 30px;
+* {
+  box-sizing: border-box;
 }
 
-.section-heading span,
-.company-label {
-  color: #a56818;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
+html {
+  scroll-behavior: smooth;
 }
 
-.section-heading h2 {
-  color: #17212b;
-  font-size: 32px;
-}
-
-.section-heading p,
-.customer-card p,
-.company-intro-content p,
-.gallery-caption p,
-.strength-card p {
-  color: #64717d;
-  font-size: 14px;
-}
-
-/* ===== PRODUCT MARKETPLACE ===== */
-
-.customer-grid,
-.strength-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-}
-
-.customer-card,
-.strength-card,
-.gallery-item {
-  background: white;
-  border: 1px solid #e3e7eb;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: 0.25s;
-}
-
-.customer-card,
-.strength-card {
-  padding: 15px;
-}
-
-.customer-card:hover,
-.gallery-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.customer-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-/* ===== BUTTONS ===== */
-
-.market-button,
-.company-button {
-  display: inline-block;
-  padding: 12px 23px;
-  margin-top: 12px;
-  border-radius: 6px;
-  background: #febd69;
-  color: #131921;
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.company-button {
-  background: #232f3e;
-  color: white;
-}
-
-.company-button:hover {
-  background: #354b60;
-}
-
-.customer-action {
-  margin-top: 25px;
-  padding: 35px;
-  text-align: center;
-  background: #232f3e;
-  color: white;
-  border-radius: 12px;
-}
-
-.customer-action p {
-  color: #d0d8df;
-}
-
-/* ===== COMPANY INTRODUCTION ===== */
-
-.company-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: white;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.company-intro-image img {
-  width: 100%;
-  height: 100%;
-  min-height: 350px;
-  object-fit: cover;
-}
-
-.company-intro-content {
-  padding: 40px;
-  align-self: center;
-}
-
-.company-intro-content h3 {
-  font-size: 30px;
-  line-height: 1.2;
-}
-
-/* ===== COMPANY PHOTO GALLERY ===== */
-
-.company-gallery {
-  margin-top: 45px;
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.gallery-item img {
-  display: block;
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-}
-
-.gallery-caption {
-  padding: 17px 20px;
-}
-
-/* ===== COMPANY ADVANTAGES ===== */
-
-.strength-card h3 {
-  font-size: 16px;
-}
-
-.strength-card p {
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
   line-height: 1.6;
 }
 
-/* ===== TABLET ===== */
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+header,
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+header nav,
+.site-header nav,
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  max-width: 1440px;
+  margin: auto;
+  padding: 16px 4%;
+}
+
+nav a {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+nav a:hover {
+  color: var(--orange);
+}
+
+/* =========================================
+   MAIN PAGE LAYOUT
+========================================= */
+
+main {
+  width: 100%;
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 4%;
+}
+
+section {
+  margin: 35px 0;
+  scroll-margin-top: 90px;
+}
+
+section h2 {
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+section > p {
+  color: var(--muted);
+}
+
+/* =========================================
+   HERO / BANNER
+========================================= */
+
+.hero,
+.hero-section,
+.banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  padding: 55px 45px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1,
+.hero-section h1,
+.banner h1 {
+  max-width: 700px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  color: white;
+}
+
+.hero p,
+.hero-section p,
+.banner p {
+  max-width: 650px;
+  color: #e1e6eb;
+  font-size: 16px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+input[type="search"],
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  padding: 12px 15px;
+  background: white;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,106,0,.1);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.btn,
+.button,
+a.button,
+a.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border: 1px solid var(--orange);
+  border-radius: 6px;
+  background: var(--orange);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover,
+.btn:hover,
+.button:hover,
+a.button:hover,
+a.btn:hover {
+  background: var(--orange-dark);
+  border-color: var(--orange-dark);
+}
+
+/* =========================================
+   PRODUCT CATALOGUE
+========================================= */
+
+.product-grid,
+.products-grid,
+.catalog-grid,
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-card,
+.product-item,
+.catalog-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.product-card:hover,
+.product-item:hover,
+.catalog-item:hover {
+  border-color: var(--orange);
+  box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  transform: translateY(-3px);
+}
+
+.product-card img,
+.product-item img,
+.catalog-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 6px;
+}
+
+.product-card h3,
+.product-item h3,
+.catalog-item h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+
+.product-card p,
+.product-item p,
+.catalog-item p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* =========================================
+   HARDWARE COLLECTION
+========================================= */
+
+#hardware {
+  background: white;
+  padding: 25px;
+  border-radius: var(--radius);
+}
+
+/* =========================================
+   COMPANY PROFILE
+========================================= */
+
+#about,
+.company-section {
+  background: white;
+  padding: 35px;
+  border-radius: var(--radius);
+}
+
+#about img,
+.company-section img {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* =========================================
+   CERTIFICATIONS
+========================================= */
+
+#certifications {
+  background: white;
+  padding: 30px;
+  border-radius: var(--radius);
+}
+
+#certifications img {
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================
+   ARTICLES AND REVIEWS
+========================================= */
+
+#articles,
+#reviews {
+  background: white;
+  padding: 30px;
+  border-radius: var(--radius);
+}
+
+#articles img,
+#reviews img {
+  border-radius: 8px;
+}
+
+/* =========================================
+   CONTACT AND INQUIRY FORMS
+========================================= */
+
+#contact {
+  background: white;
+  padding: 35px;
+  border-radius: var(--radius);
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  margin-top: 50px;
+  padding: 40px 5%;
+  background: var(--navy);
+  color: white;
+}
+
+footer a {
+  color: #e5e9ed;
+}
+
+footer a:hover {
+  color: #ffb36b;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
 
 @media (max-width: 1000px) {
-  .customer-grid,
-  .strength-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .product-grid,
+  .products-grid,
+  .catalog-grid,
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  header nav,
+  .site-header nav,
+  .navbar {
+    justify-content: center;
   }
 }
 
-/* ===== MOBILE ===== */
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
 
-@media (max-width: 700px) {
-  .section-heading h2 {
-    font-size: 25px;
+@media (max-width: 600px) {
+  main {
+    padding: 0 12px;
   }
 
-  .company-intro {
-    grid-template-columns: 1fr;
+  section h2 {
+    font-size: 23px;
   }
 
-  .company-intro-image img {
-    height: 230px;
-    min-height: 230px;
+  .hero,
+  .hero-section,
+  .banner {
+    min-height: 280px;
+    padding: 25px 20px;
   }
 
-  .company-intro-content {
-    padding: 25px;
+  .product-grid,
+  .products-grid,
+  .catalog-grid,
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .company-intro-content h3 {
-    font-size: 24px;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-item img {
-    height: 220px;
-  }
-
-  .customer-card {
+  .product-card,
+  .product-item,
+  .catalog-item {
     padding: 9px;
   }
 
-  .customer-card img {
+  .product-card img,
+  .product-item img,
+  .catalog-item img {
     height: 130px;
   }
 
-  .customer-card h3 {
-    font-size: 14px;
+  #about,
+  #hardware,
+  #certifications,
+  #articles,
+  #reviews,
+  #contact {
+    padding: 18px;
   }
 
-  .customer-action {
-    padding: 25px 15px;
+  header nav,
+  .site-header nav,
+  .navbar {
+    gap: 12px;
   }
-}
 
-@media (max-width: 400px) {
-  .strength-grid {
-    grid-template-columns: 1fr;
+  nav a {
+    font-size: 12px;
   }
 }
