@@ -1703,43 +1703,66 @@ function selectInquiry(name) {
 
 let hwProducts=[];
 
+
 function hwImagePath(value) {
- let path=String(value||"").replace(/\\/g,"/").replace(/^\.?\//,"");
- if(path.startsWith("images/"))return "hardware-catalogue/"+path;
- return "hardware-catalogue/images/"+path;
+  const file = String(value || "").trim().replace(/\\/g, "/");
+
+  if (!file) return "";
+
+  // Keep complete web addresses unchanged.
+  if (/^https?:\/\//i.test(file)) return file;
+
+  // Keep paths that already specify a folder.
+  if (file.startsWith("images/")) return file;
+  if (file.startsWith("hardware-catalogue/")) return file;
+
+  // Images in the repository root use their filename directly.
+  return file.replace(/^\.?\//, "");
 }
 
 function loadHardware() {
- const count=document.getElementById("hwCount");
+  const count = document.getElementById("hwCount");
 
- if(typeof Papa==="undefined") {
-  count.textContent="Catalogue library could not load. Check your internet connection.";
-  return;
- }
-
- Papa.parse("hardware-catalogue/catalogue_details.csv",{
-  download:true,
-  header:true,
-  skipEmptyLines:true,
-
-  complete:function(result) {
-   hwProducts=result.data.map((row,index)=>({
-    key:index,
-    id:row["Serial No."]||index+1,
-    name:row["Product / Model"]||"Product",
-    description:row["Material Description"]||"",
-    specs:row["Dimensions / Specifications"]||"",
-    image:hwImagePath(row["Image file"]||"")
-   })).filter(p=>p.name);
-
-   renderHardware();
-  },
-
-  error:function() {
-   count.textContent="Could not load hardware catalogue. Check your CSV file.";
+  if (typeof Papa === "undefined") {
+    count.textContent = "Catalogue parser could not load. Please refresh the page.";
+    return;
   }
- });
+
+  Papa.parse("catalogue_details.csv", {
+    download: true,
+    header: true,
+    skipEmptyLines: true,
+
+    complete: function(result) {
+      if (result.errors && result.errors.length) {
+        console.warn("Catalogue CSV warnings:", result.errors);
+      }
+
+      hwProducts = result.data
+        .filter(row => row["Product / Model"])
+        .map((row, index) => ({
+          key: index,
+          id: row["Serial No."] || index + 1,
+          name: row["Product / Model"],
+          description: row["Material Description"] || "",
+          specs: row["Dimensions / Specifications"] || "",
+          image: hwImagePath(row["Image file"])
+        }));
+
+      renderHardware();
+
+      if (hwProducts.length === 0) {
+        count.textContent = "No catalogue products were found. Check the CSV column headings.";
+      }
+    },
+
+    error: function(error) {
+      console.error("Catalogue loading error:", error);
+      count.textContent = "Could not load catalogue_details.csv. Check that the file is in the repository root.";
+    }
+  });
 }
+
 
 function renderHardware() {
  const query=document.getElementById("hwSearch").value.toLowerCase().trim();
