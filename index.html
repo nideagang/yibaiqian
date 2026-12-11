@@ -944,13 +944,19 @@ html[dir="rtl"] .feature-list {
 <!-- HERO: ORIGINAL IMAGE RESTORED -->
 
 
+
 <div class="hero-art">
   <img
-    id="heroImage"
     src="images/hero.png"
-    alt="Yibaiqian Global product collection"
+    alt="Yibaiqian Global original featured products"
     loading="eager"
-    decoding="async">
+    decoding="async"
+    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+
+  <div class="hero-image-fallback">
+    YIBAIQIAN GLOBAL<br>
+    FEATURED PRODUCTS
+  </div>
 
   <div class="hero-caption">
     YIBAIQIAN GLOBAL · QUALITY PRODUCTS WORLDWIDE
