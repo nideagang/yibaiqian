@@ -1,535 +1,357 @@
 
-/* ==========================================================
-   全局初始化 清新环境极简留白风格
-   ========================================================== */
+/* =================================
+   YIBAIQIAN - AMAZON INSPIRED STYLE
+================================= */
+
+:root {
+  --navy: #131921;
+  --navy-light: #232f3e;
+  --orange: #febd69;
+  --orange-dark: #f3a847;
+  --blue: #007185;
+  --background: #eaeded;
+  --white: #ffffff;
+  --text: #0f1111;
+  --border: #ddd;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Microsoft YaHei", sans-serif;
+  box-sizing: border-box;
 }
 
 body {
-    color: #333;
-    background-color: #ffffff;
-    line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.5;
 }
 
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 0 auto;
+/* HEADER */
+
+header,
+.site-header,
+.header {
+  background: var(--navy);
+  color: var(--white);
+  padding: 12px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
+
+.logo img {
+  max-height: 48px;
+  width: auto;
+}
+
+.logo a {
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* SEARCH BAR */
+
+.search-box {
+  display: flex;
+  flex: 1;
+  max-width: 700px;
+  height: 42px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 15px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-box button {
+  width: 55px;
+  border: none;
+  background: var(--orange);
+  cursor: pointer;
+  font-size: 19px;
+}
+
+/* NAVIGATION */
+
+nav,
+.main-navigation,
+.navbar {
+  background: var(--navy-light);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 12px 4%;
+  flex-wrap: wrap;
+}
+
+nav a,
+.main-navigation a,
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover,
+.main-navigation a:hover {
+  color: var(--orange);
+}
+
+/* MAIN CONTENT */
+
+main,
+.container,
+.site-container {
+  max-width: 1500px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* BANNER */
+
+.hero,
+.banner,
+.slider {
+  width: 100%;
+  margin-bottom: 25px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.hero img,
+.banner img,
+.slider img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* PRODUCT GRID */
+
+.product-grid,
+.products,
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* PRODUCT CARD */
+
+.product-card,
+.product-item,
+.product-box {
+  background: var(--white);
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  padding: 16px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.product-card:hover,
+.product-item:hover,
+.product-box:hover {
+  box-shadow: 0 3px 12px rgba(0,0,0,0.13);
+  transform: translateY(-2px);
+}
+
+.product-card img,
+.product-item img,
+.product-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.product-card h3,
+.product-item h3,
+.product-box h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+.product-card p,
+.product-item p,
+.product-box p {
+  font-size: 14px;
+  color: #565959;
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+.button,
+.add-to-cart {
+  background: var(--orange);
+  color: var(--text);
+  border: 1px solid #e6a23c;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover,
+.btn:hover,
+.button:hover,
+.add-to-cart:hover {
+  background: var(--orange-dark);
+}
+
+/* PRICE */
+
+.price {
+  color: #b12704;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* CATEGORY SIDEBAR */
+
+.sidebar,
+.category-sidebar {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.sidebar a,
+.category-sidebar a {
+  display: block;
+  padding: 8px 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a:hover,
+.category-sidebar a:hover {
+  color: var(--blue);
+}
+
+/* SECTION HEADINGS */
 
 .section-title {
-    font-size: 28px;
-    text-align: center;
-    margin-bottom: 50px;
-    color: #2d6a4f;
-    position: relative;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 20px 0;
+  color: var(--text);
 }
 
-.section-title::after {
-    content: "";
-    width: 60px;
-    height: 3px;
-    background-color: #40916c;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: -10px;
-}
+/* PRODUCT DETAILS */
 
-/* ==========================================================
-   导航栏
-   ========================================================== */
-.header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background-color: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    z-index: 999;
-}
-
-.nav-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 70px;
-}
-
-.logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: #2d6a4f;
-    text-decoration: none;
-}
-
-.nav {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-}
-
-.nav a {
-    text-decoration: none;
-    color: #333;
-    transition: 0.3s;
-}
-
-.nav a.active,
-.nav a:hover {
-    color: #40916c;
-}
-
-.quote-btn {
-    padding: 8px 20px;
-    background-color: #40916c;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.quote-btn:hover {
-    background-color: #2d6a4f;
-}
-
-/* ==========================================================
-   FEATURED PRODUCTS 旧图片备用显示样式
-   ========================================================== */
-.hero-image-fallback {
-    display: none;
-    width: 100%;
-    height: 390px;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #d8ad62;
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    background: linear-gradient(145deg, #172b43, #0d1929);
-}
-
-@media (max-width: 700px) {
-    .hero-image-fallback {
-        height: 290px;
-    }
-}
-
-/* ==========================================================
-   首屏 Banner
-   ========================================================== */
-.banner {
-    margin-top: 70px;
-    height: 600px;
-    background: linear-gradient(rgba(45, 106, 79, 0.8), rgba(45, 106, 79, 0.8)), url('banner-bg.png');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    color: #fff;
-}
-
-.banner-content h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.banner-content p {
-    font-size: 18px;
-    margin-bottom: 40px;
-}
-
-.banner-btns {
-    display: flex;
-    gap: 25px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.btn-white {
-    padding: 12px 30px;
-    border: 2px solid #fff;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: 0.3s;
-}
-
-.btn-white:hover {
-    background-color: #fff;
-    color: #2d6a4f;
-}
-
-.btn-green {
-    padding: 12px 30px;
-    background-color: #fff;
-    color: #2d6a4f;
-    text-decoration: none;
-    border-radius: 4px;
-    font-weight: bold;
-}
-
-/* ==========================================================
-   优势板块
-   ========================================================== */
-.advantage {
-    padding: 80px 0;
-    background-color: #f8fbf9;
-}
-
-.adv-list {
-    display: flex;
-    justify-content: space-around;
-    text-align: center;
-    flex-wrap: wrap;
-    gap: 30px;
-}
-
-.adv-item .num {
-    font-size: 40px;
-    font-weight: bold;
-    color: #40916c;
-    margin-bottom: 10px;
-}
-
-/* ==========================================================
-   产品板块（旧版 .pro-* 样式，保留兼容）
-   ========================================================== */
-.product {
-    padding: 80px 0;
-}
-
-.pro-list {
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.pro-card {
-    flex: 1;
-    min-width: 260px;
-    border: 1px solid #eee;
-    padding: 20px;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-
-.pro-card:hover {
-    box-shadow: 0 4px 15px rgba(64, 145, 108, 0.15);
-}
-
-.pro-img {
-    height: 300px;
-    background-color: #f1f7f4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-    color: #666;
-}
-
-.pro-link {
-    display: inline-block;
-    margin-top: 15px;
-    color: #40916c;
-    text-decoration: none;
-    border-bottom: 1px solid #40916c;
-}
-
-/* ==========================================================
-   资质板块
-   ========================================================== */
-.cert {
-    padding: 80px 0;
-    background-color: #f8fbf9;
-}
-
-.cert-list {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.cert-item {
-    padding: 15px 30px;
-    background-color: #fff;
-    border-radius: 4px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-
-/* ==========================================================
-   联系板块
-   ========================================================== */
-.contact {
-    padding: 80px 0;
-    background: #f8fbf9;
-}
-
-.contact-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.contact-info {
-    text-align: center;
-    max-width: 700px;
-    width: 100%;
-}
-
-.contact-info p {
-    font-size: 17px;
-    margin: 24px 0;
-    color: #333;
-}
-
-/* ==========================================================
-   页脚
-   ========================================================== */
-.footer {
-    padding: 30px 0;
-    background-color: #2d6a4f;
-    color: #fff;
-    text-align: center;
-}
-
-/* ==========================================================
-   多页面通用样式
-   ========================================================== */
-.page-padding {
-    height: 70px;
-}
-
-.page-banner {
-    background-color: #f8fbf9;
-    padding: 60px 0;
-    text-align: center;
-}
-
-.page-banner h1 {
-    font-size: 36px;
-    color: #2d6a4f;
-    margin-bottom: 10px;
-}
-
-.page-banner p {
-    color: #666;
-    font-size: 16px;
-}
-
-.about-text {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #444;
-}
-
-.history-item {
-    padding: 20px 0;
-    border-bottom: 1px solid #eee;
-    font-size: 16px;
-}
-
-.history-item span {
-    font-weight: bold;
-    color: #40916c;
-    font-size: 20px;
-    margin-right: 20px;
-}
-
-/* ==========================================================
-   动态产品网格（由 script.js 渲染，绿色主题）
-   ========================================================== */
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 24px;
-    padding: 20px 0;
-}
-
-.product-card {
-    border: 1px solid #eee;
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    flex-direction: column;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 20px rgba(64, 145, 108, 0.18);
-}
-
-.product-image {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    background-color: #f1f7f4;
-    padding: 12px;
-    display: block;
-}
-
-.product-info {
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.product-name {
-    margin: 0 0 8px 0;
-    font-size: 1.25rem;
-    color: #2d6a4f;
-}
-
-.product-desc {
-    margin: 0 0 16px 0;
-    color: #666;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    flex: 1;
-}
-
-/* 按钮 / 链接统一绿色主题 */
-.product-link,
-.product-btn {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 8px 20px;
-    background-color: #40916c;
-    color: #fff;
-    text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    font-size: 0.9rem;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.product-link:hover,
-.product-btn:hover {
-    background-color: #2d6a4f;
-    color: #fff;
-}
-
-/* ==========================================================
-   产品详情面板（由 showProductDetail() 渲染）
-   ========================================================== */
 .product-detail {
-    margin: 40px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  padding: 25px;
+  background: white;
+  border-radius: 5px;
 }
 
-.detail-card {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-    border: 1px solid #eee;
-    border-radius: 8px;
-    padding: 24px;
-    background-color: #f8fbf9;
+.product-detail img {
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.detail-image {
-    width: 320px;
+/* FOOTER */
+
+footer,
+.site-footer {
+  background: var(--navy-light);
+  color: white;
+  padding: 45px 5%;
+  margin-top: 35px;
+}
+
+footer a,
+.site-footer a {
+  color: #ddd;
+  text-decoration: none;
+}
+
+footer a:hover,
+.site-footer a:hover {
+  color: var(--orange);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1024px) {
+  .product-grid,
+  .products,
+  .product-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  header,
+  .site-header,
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    order: 3;
+    flex-basis: 100%;
     max-width: 100%;
-    height: auto;
-    object-fit: contain;
-    background-color: #fff;
-    border-radius: 6px;
-    padding: 12px;
-    flex-shrink: 0;
+  }
+
+  nav,
+  .main-navigation,
+  .navbar {
+    gap: 15px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .product-grid,
+  .products,
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .product-card,
+  .product-item,
+  .product-box {
+    padding: 10px;
+  }
+
+  .product-card img,
+  .product-item img,
+  .product-box img {
+    height: 150px;
+  }
+
+  .product-detail {
+    grid-template-columns: 1fr;
+  }
 }
 
-.detail-info h2 {
-    color: #2d6a4f;
-    margin-bottom: 12px;
-}
-
-.detail-info h4 {
-    margin: 18px 0 10px;
-    color: #40916c;
-}
-
-.detail-info ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-.detail-info li {
-    padding: 6px 0;
-    border-bottom: 1px dashed #e0e0e0;
-    font-size: 0.95rem;
-}
-
-.detail-cta {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 10px 24px;
-    background-color: #40916c;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-}
-
-.detail-cta:hover {
-    background-color: #2d6a4f;
-}
-
-/* ==========================================================
-   响应式
-   ========================================================== */
-@media (max-width: 900px) {
-    .banner {
-        height: 480px;
-    }
-
-    .banner-content h1 {
-        font-size: 32px;
-    }
-
-    .pro-list {
-        flex-direction: column;
-    }
-
-    .detail-card {
-        flex-direction: column;
-    }
-
-    .detail-image {
-        width: 100%;
-    }
-}
-
-@media (max-width: 640px) {
-    .nav {
-        gap: 14px;
-        font-size: 14px;
-    }
-
-    .section-title {
-        font-size: 24px;
-        margin-bottom: 36px;
-    }
-
-    .advantage,
-    .product,
-    .cert,
-    .contact {
-        padding: 50px 0;
-    }
-
-    .adv-item .num {
-        font-size: 32px;
-    }
+@media (max-width: 400px) {
+  .product-grid,
+  .products,
+  .product-list {
+    grid-template-columns: 1fr;
+  }
 }
