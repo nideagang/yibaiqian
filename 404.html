@@ -1,70 +1,343 @@
-﻿<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 Page Not Found</title>
+
+    <title>404 - Page Not Found | Trade Global</title>
+
     <link rel="stylesheet" href="style.css">
+
     <style>
-        .error-page {
-            min-height: 80vh;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #f7faf8;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-weight: 700;
+            color: #246b4b;
+            cursor: pointer;
+        }
+
+        .nav a {
+            transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+            color: #40916c;
+        }
+
+        /* Main 404 Section */
+        .error-page {
+            flex: 1;
+            min-height: 75vh;
+            display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 20px;
+            padding: 60px 20px;
         }
 
-            .error-page h1 {
-                font-size: 80px;
-                color: #40916c;
-                margin: 0;
-            }
+        .error-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: #fff;
+            padding: 55px;
+            border-radius: 18px;
+            box-shadow: 0 12px 45px rgba(0,0,0,0.05);
+        }
 
-            .error-page p {
-                font-size: 18px;
-                color: #666;
-                margin: 12px 0 30px;
-            }
+        /* Text Content */
+        .error-content {
+            flex: 1;
+        }
+
+        .error-label {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e9f5ee;
+            color: #40916c;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .error-content h1 {
+            font-size: clamp(80px, 12vw, 125px);
+            line-height: 1;
+            color: #40916c;
+            margin: 0 0 15px;
+            font-weight: 800;
+        }
+
+        .error-content h2 {
+            font-size: 30px;
+            color: #263b30;
+            margin: 0 0 15px;
+        }
+
+        .error-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .error-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .back-home,
+        .contact-us {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
 
         .back-home {
-            padding: 12px 32px;
-            background-color: #40916c;
+            background: #40916c;
             color: #fff;
-            text-decoration: none;
-            border-radius: 4px;
         }
 
-            .back-home:hover {
-                opacity: 0.9;
+        .back-home:hover {
+            background: #28734f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(64,145,108,0.25);
+        }
+
+        .contact-us {
+            background: #fff;
+            color: #40916c;
+            border: 1px solid #40916c;
+        }
+
+        .contact-us:hover {
+            background: #e9f5ee;
+            transform: translateY(-3px);
+        }
+
+        /* Image */
+        .error-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .error-image img {
+            display: block;
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            object-fit: contain;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
             }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            background: #183b2b;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .error-page {
+                padding: 35px 15px;
+            }
+
+            .error-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 35px 22px;
+                gap: 25px;
+            }
+
+            .error-image img {
+                max-width: 280px;
+            }
+
+            .error-content h2 {
+                font-size: 24px;
+            }
+
+            .error-content p {
+                font-size: 14px;
+            }
+
+            .error-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-image img {
+                max-width: 220px;
+            }
+
+            .error-container {
+                padding: 25px 18px;
+            }
+
+            .error-actions {
+                flex-direction: column;
+            }
+
+            .back-home,
+            .contact-us {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
+
 <body>
+
+    <!-- Header -->
     <header class="header">
         <div class="container nav-wrap">
-            <div class="logo" onclick="location.href='index.html'" style="cursor: pointer;">TRADE GLOBAL | 外贸进出口</div>
-            <nav class="nav">
+
+            <div class="logo"
+                 onclick="location.href='index.html'"
+                 role="link"
+                 tabindex="0"
+                 onkeydown="if(event.key==='Enter') location.href='index.html'">
+                TRADE GLOBAL | 外贸进出口
+            </div>
+
+            <nav class="nav" aria-label="Main navigation">
                 <a href="index.html">首页 Home</a>
                 <a href="about.html">关于我们 About</a>
                 <a href="products.html">产品 Products</a>
                 <a href="contact.html">联系我们 Contact</a>
-                <button class="quote-btn" onclick="window.location.href='contact.html'">Get Quote 立即询盘</button>
+
+                <button class="quote-btn"
+                        onclick="window.location.href='contact.html'">
+                    Get Quote 立即询盘
+                </button>
             </nav>
+
         </div>
     </header>
 
-    <div class="error-page">
-        <h1>404</h1>
-        <p>抱歉，您访问的页面不存在 / Sorry, the page you visited does not exist</p>
-        <a href="index.html" class="back-home">返回首页 Back to Home</a>
-    </div>
+    <!-- 404 Main Content -->
+    <main class="error-page">
 
-    <footer class="footer" style="position: fixed; bottom: 0; width: 100%;">
+        <div class="error-container">
+
+            <!-- Text -->
+            <section class="error-content">
+
+                <span class="error-label">
+                    PAGE NOT FOUND
+                </span>
+
+                <h1>404</h1>
+
+                <h2>Oops! Page Not Found</h2>
+
+                <p>
+                    抱歉，您访问的页面可能已被移动、删除或暂时无法访问。
+                    <br>
+                    Sorry, the page you're looking for may have been
+                    moved, deleted, or is temporarily unavailable.
+                </p>
+
+                <div class="error-actions">
+
+                    <a href="index.html" class="back-home">
+                        ← 返回首页 Back to Home
+                    </a>
+
+                    <a href="contact.html" class="contact-us">
+                        联系我们 Contact Us
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Illustration -->
+            <div class="error-image">
+                <img
+                    src="hexagon-wrench-series.png"
+                    alt="Hexagon wrench series - Trade Global products"
+                    loading="eager">
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
         <div class="container">
-            <p>© 2026 Trade Global Import & Export Co., Ltd. All Rights Reserved</p>
+            <p>
+                © 2026 Trade Global Import & Export Co., Ltd.
+                All Rights Reserved.
+            </p>
         </div>
     </footer>
+
 </body>
 </html>
