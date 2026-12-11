@@ -1,0 +1,2043 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Linyi Yibaiqian Trading Co., Ltd. - Global supplier of electric motorcycles, tricycles, robot dogs, drones, agricultural machinery, fire trucks and hardware tools.">
+
+<meta name="theme-color" content="#08111f">
+
+<title>Yibaiqian Global | International Trade & Export</title>
+
+<style>
+:root {
+ --bg:#08111f;
+ --panel:#101d2e;
+ --panel2:#14243a;
+ --gold:#d8ad62;
+ --text:#f4f6fa;
+ --muted:#a9b5c5;
+ --line:#263950;
+ --green:#20c875;
+ --radius:14px;
+}
+
+* {
+ box-sizing:border-box;
+}
+
+html {
+ scroll-behavior:smooth;
+ scroll-padding-top:90px;
+}
+
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.7;
+}
+
+a {
+ color:inherit;
+ text-decoration:none;
+}
+
+button,input,textarea,select {
+ font:inherit;
+}
+
+button,.btn {
+ cursor:pointer;
+ border:0;
+ border-radius:7px;
+ padding:13px 21px;
+ background:var(--gold);
+ color:#101522;
+ font-weight:700;
+ display:inline-block;
+ transition:.3s;
+}
+
+button:hover,.btn:hover {
+ transform:translateY(-2px);
+ opacity:.9;
+}
+
+.btn-outline {
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--gold);
+}
+
+.wrap {
+ max-width:1200px;
+ margin:auto;
+ padding:0 22px;
+}
+
+/* HEADER */
+
+header {
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(8,17,31,.96);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(15px);
+}
+
+.nav {
+ max-width:1250px;
+ margin:auto;
+ padding:14px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.logo {
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:1px;
+ white-space:nowrap;
+}
+
+.logo span {
+ color:var(--gold);
+}
+
+nav {
+ display:flex;
+ gap:17px;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+nav a {
+ font-size:13px;
+ color:var(--muted);
+ transition:.3s;
+}
+
+nav a:hover {
+ color:var(--gold);
+}
+
+select {
+ background:var(--panel);
+ color:white;
+ border:1px solid var(--line);
+ padding:10px;
+ border-radius:6px;
+}
+
+/* MOBILE NAV */
+
+.menu-toggle {
+ display:none;
+ background:transparent;
+ color:var(--gold);
+ border:1px solid var(--line);
+ padding:8px 12px;
+}
+
+/* HERO */
+
+.hero {
+ position:relative;
+ padding:90px 22px;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 85% 25%,#263e5b 0%,transparent 48%),
+ linear-gradient(120deg,#0b1728,#08111f);
+}
+
+.hero-inner {
+ max-width:1200px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:1.05fr .95fr;
+ gap:55px;
+ align-items:center;
+}
+
+.eyebrow {
+ color:var(--gold);
+ text-transform:uppercase;
+ letter-spacing:3px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+h1 {
+ font-size:clamp(36px,5vw,62px);
+ line-height:1.13;
+ margin:20px 0;
+ letter-spacing:-1px;
+}
+
+h2 {
+ font-size:32px;
+ line-height:1.25;
+ margin:0 0 14px;
+}
+
+h3 {
+ margin:8px 0;
+}
+
+p {
+ color:var(--muted);
+}
+
+.hero p {
+ font-size:17px;
+ max-width:600px;
+ margin-bottom:30px;
+}
+
+.hero-actions {
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+}
+
+.hero-art {
+ min-height:370px;
+ border:1px solid var(--line);
+ border-radius:18px;
+ overflow:hidden;
+ background:linear-gradient(145deg,#172b43,#0d1929);
+ box-shadow:0 25px 70px #0006;
+ position:relative;
+}
+
+.hero-art img {
+ display:block;
+ width:100%;
+ height:390px;
+ object-fit:contain;
+ padding:10px;
+}
+
+.hero-caption {
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:18px;
+ background:linear-gradient(transparent,#08111feF);
+ color:white;
+ font-weight:bold;
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+ background:#0e1b2b;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+.trust-inner {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+ padding:25px 22px;
+ text-align:center;
+}
+
+.trust-item strong {
+ color:var(--gold);
+ display:block;
+ font-size:21px;
+}
+
+.trust-item span {
+ font-size:12px;
+ color:var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+ padding:80px 0;
+ border-bottom:1px solid #1b2b40;
+}
+
+.section-head {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-bottom:32px;
+}
+
+.section-head p {
+ max-width:620px;
+ margin:6px 0;
+}
+
+.section-number {
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:8px;
+}
+
+/* STATS */
+
+.stats-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+}
+
+.stat {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ padding:28px 15px;
+ text-align:center;
+ transition:.3s;
+}
+
+.stat:hover {
+ border-color:var(--gold);
+ transform:translateY(-5px);
+}
+
+.stat-num {
+ font-size:35px;
+ font-weight:800;
+ color:var(--gold);
+ line-height:1.2;
+}
+
+.stat p {
+ margin:8px 0 0;
+ font-size:13px;
+}
+
+/* PRODUCT GRID */
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:23px;
+}
+
+.card {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-6px);
+ border-color:#b38c4d;
+ box-shadow:0 15px 35px #0005;
+}
+
+.product-image {
+ height:235px;
+ background:var(--panel2);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+
+.product-image img {
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ padding:12px;
+ transition:transform .4s;
+}
+
+.card:hover .product-image img {
+ transform:scale(1.06);
+}
+
+.placeholder {
+ font-size:12px;
+ color:var(--muted);
+ padding:15px;
+ text-align:center;
+}
+
+.card-body {
+ padding:21px;
+ display:flex;
+ flex-direction:column;
+ flex:1;
+}
+
+.tag {
+ font-size:11px;
+ color:var(--gold);
+ text-transform:uppercase;
+ letter-spacing:1.5px;
+}
+
+.card h3 {
+ font-size:19px;
+ margin:9px 0;
+}
+
+.card p {
+ font-size:14px;
+ min-height:65px;
+}
+
+.card-actions {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:auto;
+ padding-top:15px;
+}
+
+.card-actions button,
+.card-actions a {
+ font-size:12px;
+ padding:11px 15px;
+}
+
+/* DETAIL */
+
+.two-col {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:40px;
+ align-items:start;
+}
+
+.panel {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ padding:28px;
+}
+
+.feature-list {
+ padding-left:20px;
+ color:var(--muted);
+}
+
+.feature-list li {
+ margin:12px 0;
+}
+
+.detail-image {
+ height:260px;
+ background:var(--panel2);
+ border-radius:10px;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:18px;
+}
+
+.detail-image img {
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ padding:10px;
+}
+
+/* HARDWARE */
+
+.hw-controls {
+ margin-bottom:22px;
+}
+
+.hw-controls input {
+ width:100%;
+ max-width:550px;
+ background:var(--panel);
+ color:white;
+ border:1px solid var(--line);
+ padding:15px;
+ border-radius:7px;
+}
+
+.hw-grid {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:22px;
+}
+
+.hw-card {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ transition:.3s;
+}
+
+.hw-card:hover {
+ transform:translateY(-5px);
+ border-color:var(--gold);
+}
+
+.hw-card img {
+ width:100%;
+ height:235px;
+ object-fit:contain;
+ padding:12px;
+ background:var(--panel2);
+}
+
+.hw-body {
+ padding:20px;
+ display:flex;
+ flex-direction:column;
+ flex:1;
+}
+
+.hw-body small {
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.hw-body h3 {
+ color:var(--gold);
+ font-size:18px;
+}
+
+.hw-body p {
+ font-size:13px;
+ white-space:pre-line;
+}
+
+.hw-body button {
+ margin-top:auto;
+ align-self:flex-start;
+}
+
+.hw-details {
+ white-space:pre-line;
+ color:var(--muted);
+}
+
+.hw-sub {
+ color:var(--gold);
+ font-size:13px;
+ margin:22px 0 8px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+#hwModal .modal-box img {
+ width:100%;
+ max-height:350px;
+ object-fit:contain;
+ background:var(--panel2);
+ border-radius:8px;
+}
+
+/* CERTIFICATIONS */
+
+.cert-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+}
+
+.cert {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:25px 15px;
+ text-align:center;
+ font-weight:bold;
+}
+
+.cert span {
+ display:block;
+ color:var(--muted);
+ font-size:12px;
+ font-weight:normal;
+ margin-top:7px;
+}
+
+/* ARTICLES AND REVIEWS */
+
+.article-meta {
+ font-size:12px;
+ color:var(--gold);
+}
+
+.review {
+ padding:18px 0;
+ border-bottom:1px solid var(--line);
+}
+
+.stars {
+ color:var(--gold);
+ letter-spacing:3px;
+}
+
+.empty {
+ border:1px dashed var(--line);
+ padding:22px;
+ border-radius:8px;
+ color:var(--muted);
+}
+
+/* FORMS */
+
+input,textarea {
+ width:100%;
+ background:#0b1727;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:14px;
+ margin:7px 0 15px;
+}
+
+input:focus,textarea:focus,select:focus {
+ outline:2px solid var(--gold);
+ outline-offset:2px;
+}
+
+textarea {
+ min-height:120px;
+ resize:vertical;
+}
+
+label {
+ font-size:13px;
+ color:var(--muted);
+}
+
+.notice {
+ font-size:12px;
+ color:#8291a4;
+}
+
+.faq-item {
+ border-bottom:1px solid var(--line);
+ padding:18px 0;
+}
+
+.faq-item summary {
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.faq-item p {
+ margin-bottom:0;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ z-index:30;
+ background:var(--green);
+ color:#062115;
+ border-radius:40px;
+ padding:14px 22px;
+ font-weight:bold;
+ box-shadow:0 5px 25px #0008;
+ transition:.3s;
+}
+
+.whatsapp:hover {
+ transform:translateY(-4px);
+}
+
+.wa-buttons {
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+
+.btn-wa {
+ background:var(--green);
+ color:#062115;
+}
+
+.btn-wa2 {
+ background:transparent;
+ color:var(--green);
+ border:1px solid var(--green);
+}
+
+/* CONTACT */
+
+.contact-item {
+ margin:16px 0;
+}
+
+.contact-item strong {
+ display:block;
+ font-size:11px;
+ color:var(--gold);
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+.contact-item a:hover {
+ color:var(--gold);
+}
+
+/* MODALS */
+
+.modal {
+ position:fixed;
+ inset:0;
+ background:#000c;
+ display:none;
+ z-index:200;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal-box {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px;
+ max-width:650px;
+ width:100%;
+ padding:28px;
+ max-height:85vh;
+ overflow:auto;
+}
+
+.modal-box h3 {
+ font-size:23px;
+ margin-top:10px;
+}
+
+.modal-close {
+ margin-top:20px;
+}
+
+/* FOOTER */
+
+footer {
+ padding:55px 0;
+ background:#060d17;
+}
+
+.footer-grid {
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:35px;
+}
+
+footer a {
+ color:var(--muted);
+}
+
+footer a:hover {
+ color:var(--gold);
+}
+
+footer h3 {
+ color:var(--gold);
+}
+
+/* RTL */
+
+html[dir="rtl"] body {
+ text-align:right;
+}
+
+html[dir="rtl"] .feature-list {
+ padding-left:0;
+ padding-right:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+ .nav {
+  flex-wrap:wrap;
+ }
+
+ nav {
+  gap:12px;
+ }
+
+ .hero-inner {
+  gap:30px;
+ }
+
+ .grid,.hw-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+ .stats-grid,.cert-grid {
+  grid-template-columns:repeat(2,1fr);
+ }
+}
+
+@media(max-width:700px) {
+ .menu-toggle {
+  display:block;
+ }
+
+ .nav {
+  justify-content:space-between;
+ }
+
+ nav {
+  display:none;
+  width:100%;
+  flex-direction:column;
+  align-items:stretch;
+  padding:15px 0;
+ }
+
+ nav.open {
+  display:flex;
+ }
+
+ nav a {
+  padding:8px;
+ }
+
+ .hero {
+  padding:55px 20px;
+ }
+
+ .hero-inner,.two-col {
+  grid-template-columns:1fr;
+ }
+
+ .hero-art {
+  min-height:270px;
+ }
+
+ .hero-art img {
+  height:290px;
+  min-height:270px;
+ }
+
+ .trust-inner {
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ section {
+  padding:60px 0;
+ }
+
+ .footer-grid {
+  grid-template-columns:1fr 1fr;
+ }
+}
+
+@media(max-width:520px) {
+ .grid,.hw-grid,.footer-grid {
+  grid-template-columns:1fr;
+ }
+
+ .stats-grid,.cert-grid {
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .hero-actions {
+  flex-direction:column;
+ }
+
+ .hero-actions a {
+  text-align:center;
+ }
+
+ h2 {
+  font-size:27px;
+ }
+
+ .logo {
+  font-size:17px;
+ }
+
+ .whatsapp {
+  right:12px;
+  bottom:12px;
+  font-size:12px;
+  padding:12px 16px;
+ }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ html {
+  scroll-behavior:auto;
+ }
+ *,*::before,*::after {
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="#"><span>YIBAIQIAN</span> GLOBAL</a>
+
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Toggle navigation" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav id="mainNav">
+   <a href="#products" data-i18n="navProducts">Products</a>
+   <a href="#hardware" data-i18n="navHardware">Hardware</a>
+   <a href="#about" data-i18n="navAbout">About</a>
+   <a href="#certifications" data-i18n="navCert">Certifications</a>
+   <a href="#articles" data-i18n="navArticles">Articles & News</a>
+   <a href="#reviews" data-i18n="navReviews">Reviews</a>
+   <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+
+  <select id="language" aria-label="Select language">
+   <option value="en">English</option>
+   <option value="zh">简体中文</option>
+   <option value="es">Español</option>
+   <option value="fr">Français</option>
+   <option value="de">Deutsch</option>
+   <option value="pt">Português</option>
+   <option value="ar">العربية</option>
+   <option value="hi">हिन्दी</option>
+   <option value="ru">Русский</option>
+   <option value="ja">日本語</option>
+   <option value="ko">한국어</option>
+   <option value="it">Italiano</option>
+   <option value="nl">Nederlands</option>
+   <option value="tr">Türkçe</option>
+   <option value="id">Bahasa Indonesia</option>
+  </select>
+ </div>
+</header>
+
+<main>
+
+<!-- HERO: ORIGINAL IMAGE RESTORED -->
+
+<div class="hero">
+ <div class="hero-inner">
+  <div>
+   <div class="eyebrow" data-i18n="heroEyebrow">
+    Linyi Yibaiqian Trading Co., Ltd. · Worldwide Export
+   </div>
+
+   <h1 data-i18n="heroTitle">
+    Electric Mobility, Robotics & Machinery for Global Markets
+   </h1>
+
+   <p data-i18n="heroText">
+    From electric motorcycles and tricycles to drones, robot dogs,
+    agricultural tractors and fire trucks — export-ready equipment
+    with OEM customization.
+   </p>
+
+   <div class="hero-actions">
+    <a class="btn" href="#products" data-i18n="explore">Explore Products</a>
+    <a class="btn btn-outline" href="#contact" data-i18n="contactUs">Contact Us</a>
+   </div>
+  </div>
+
+  <div class="hero-art">
+   <img
+    src="images/hero.png"
+    alt="Yibaiqian Global product collection"
+    onerror="this.style.display='none';document.getElementById('heroFallback').style.display='block'">
+
+   <div class="hero-caption">YIBAIQIAN GLOBAL · QUALITY PRODUCTS WORLDWIDE</div>
+
+   <span id="heroFallback" style="display:none;padding:25px;text-align:center">
+    YIBAIQIAN GLOBAL<br>FEATURED PRODUCTS
+   </span>
+  </div>
+ </div>
+</div>
+
+<div class="trust-strip">
+ <div class="wrap trust-inner">
+  <div class="trust-item"><strong>12+</strong><span>Years of Export Experience</span></div>
+  <div class="trust-item"><strong>36</strong><span>Countries & Regions Served</span></div>
+  <div class="trust-item"><strong>100+</strong><span>After-sales Service Stations</span></div>
+  <div class="trust-item"><strong>24h</strong><span>Trade Support</span></div>
+ </div>
+</div>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="section-number">01 / CATALOGUE</div>
+    <h2 data-i18n="productsTitle">Our Products</h2>
+    <p data-i18n="productsIntro">
+     Explore our range. Select a product to request details,
+     pricing and export information.
+    </p>
+   </div>
+
+   <input id="productSearch" type="search"
+    style="max-width:280px"
+    placeholder="Search products..."
+    aria-label="Search products">
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+ </div>
+</section>
+
+<!-- PRODUCT DETAILS -->
+
+<section id="product-detail">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">02 / PRODUCT INFORMATION</div>
+   <h2 data-i18n="detailTitle">Product Details & Specifications</h2>
+   <p id="detailIntro">
+    Select a product above to display its detailed information here.
+   </p>
+   <ul class="feature-list" id="detailFeatures">
+    <li>Product overview and description</li>
+    <li>Technical specifications</li>
+    <li>Applications and key features</li>
+    <li>Export and shipping information</li>
+   </ul>
+  </div>
+
+  <div class="panel">
+   <div class="detail-image" id="detailImage">
+    <span>Select a product to view its image</span>
+   </div>
+   <h3 id="detailName">Featured Product</h3>
+   <p id="detailSpecs">Select a product to see its specifications.</p>
+   <a class="btn" id="detailInquiry" href="#contact">
+    Request a Quotation
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- HARDWARE -->
+
+<section id="hardware">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="section-number">03 / HARDWARE COLLECTION</div>
+    <h2 data-i18n="hwTitle">Hardware & Tools Catalogue</h2>
+    <p data-i18n="hwIntro">
+     Browse our hardware products with pictures, material descriptions
+     and dimensions.
+    </p>
+   </div>
+  </div>
+
+  <div class="hw-controls">
+   <input id="hwSearch" type="search"
+    placeholder="Search product, model, material or specification..."
+    aria-label="Search hardware catalogue">
+  </div>
+
+  <p id="hwCount" class="notice">Loading catalogue...</p>
+  <div class="hw-grid" id="hwProducts"></div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">04 / COMPANY</div>
+   <h2 data-i18n="aboutTitle">A Partner for Global Business</h2>
+   <p data-i18n="aboutText">
+    Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading
+    company based in Linyi, Shandong, China. We supply electric mobility
+    vehicles, robotics, agricultural machinery and fire-fighting
+    equipment to buyers worldwide, with OEM customization and export
+    documentation support.
+   </p>
+  </div>
+
+  <div class="panel">
+   <h3 data-i18n="globalTitle">Worldwide Distribution</h3>
+   <p data-i18n="globalText">
+    We support international inquiries, product customization,
+    shipping arrangements, export documentation and after-sales parts supply.
+   </p>
+
+   <ul class="feature-list">
+    <li>International inquiries</li>
+    <li>Product and order support</li>
+    <li>Export documentation information</li>
+    <li>OEM & ODM customization</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="section-number">05 / COMPLIANCE</div>
+    <h2 data-i18n="certTitle">Certifications & Compliance</h2>
+    <p data-i18n="certIntro">
+     Company registrations and product certifications.
+     Supporting documents can be provided upon request.
+    </p>
+   </div>
+  </div>
+
+  <div class="cert-grid">
+   <div class="cert">Customs Import & Export Registration<span>海关进出口备案</span></div>
+   <div class="cert">CCC Quality Certification<span>CCC 质量认证</span></div>
+   <div class="cert">CE Certification<span>CE 认证</span></div>
+   <div class="cert">Enterprise Credit Rating<span>企业信用评级证书</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ARTICLES -->
+
+<section id="articles">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+    <div class="section-number">06 / KNOWLEDGE CENTRE</div>
+    <h2 data-i18n="articlesTitle">Articles & News</h2>
+    <p data-i18n="articlesIntro">
+     Product guides, industry information and company updates.
+    </p>
+   </div>
+  </div>
+
+  <div class="grid" id="articleGrid"></div>
+ </div>
+</section>
+
+<!-- REVIEWS -->
+
+<section id="reviews">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">07 / CUSTOMER FEEDBACK</div>
+   <h2 data-i18n="reviewsTitle">Customer Reviews</h2>
+   <p data-i18n="reviewsIntro">
+    Read customer experiences and share your feedback.
+   </p>
+   <div id="reviewList"></div>
+  </div>
+
+  <div class="panel">
+   <h3 data-i18n="leaveReview">Leave a Review</h3>
+
+   <form id="reviewForm">
+    <label>Your name</label>
+    <input id="reviewName" required maxlength="100">
+
+    <label>Product</label>
+    <input id="reviewProduct" required maxlength="150">
+
+    <label>Rating</label>
+    <select id="reviewRating">
+     <option value="5">★★★★★</option>
+     <option value="4">★★★★☆</option>
+     <option value="3">★★★☆☆</option>
+     <option value="2">★★☆☆☆</option>
+     <option value="1">★☆☆☆☆</option>
+    </select>
+
+    <label>Your review</label>
+    <textarea id="reviewText" required maxlength="2000"></textarea>
+
+    <button type="submit">Submit Review</button>
+   </form>
+
+   <p class="notice">
+    Demonstration only: reviews are saved in this browser.
+    Add server-side moderation before publishing customer reviews.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- QUESTIONS -->
+
+<section id="questions">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">08 / CUSTOMER SUPPORT</div>
+   <h2>Product Questions & Answers</h2>
+   <div id="questionList"></div>
+  </div>
+
+  <div class="panel">
+   <h3>Ask a Product Question</h3>
+
+   <form id="questionForm">
+    <label>Your name</label>
+    <input id="questionName" required maxlength="100">
+
+    <label>Product</label>
+    <input id="questionProduct" required maxlength="150">
+
+    <label>Your question</label>
+    <textarea id="questionText" required maxlength="2000"></textarea>
+
+    <button type="submit">Send Question</button>
+   </form>
+
+   <p class="notice">
+    Questions are stored locally in this browser only.
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+ <div class="wrap">
+  <div class="section-number">09 / HELP CENTRE</div>
+  <h2>Frequently Asked Questions</h2>
+
+  <details class="faq-item">
+   <summary>How can I request product pricing?</summary>
+   <p>Use our inquiry form or WhatsApp and tell us which product you are interested in.</p>
+  </details>
+
+  <details class="faq-item">
+   <summary>Can I ask about international shipping?</summary>
+   <p>Contact us with your destination country and product requirements. We will confirm available shipping options.</p>
+  </details>
+
+  <details class="faq-item">
+   <summary>Do you offer OEM customization?</summary>
+   <p>Yes. Send us your requirements, target market and order quantity so our team can confirm feasibility.</p>
+  </details>
+
+  <details class="faq-item">
+   <summary>Can I request more product information?</summary>
+   <p>Yes. Contact us through our inquiry form or WhatsApp.</p>
+  </details>
+ </div>
+</section>
+
+<!-- WHATSAPP -->
+
+<section id="whatsapp-section">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">10 / DIRECT CHAT</div>
+   <h2>WhatsApp Us Instantly</h2>
+
+   <p>
+    Have a question about a product, quotation or shipping?
+    Start a WhatsApp conversation with our team.
+   </p>
+
+   <div class="wa-buttons">
+    <a class="btn btn-wa" id="whatsappSectionButton" href="#" target="_blank" rel="noopener">
+     WhatsApp · +86 151 9293 1319
+    </a>
+
+    <a class="btn btn-wa2" id="whatsappSectionButton2" href="#" target="_blank" rel="noopener">
+     WhatsApp · +86 182 6591 1387
+    </a>
+   </div>
+
+   <p class="notice">Business hours: Monday–Sunday, 9:00–18:00 China Standard Time.</p>
+  </div>
+
+  <div class="panel">
+   <h3>Why use WhatsApp?</h3>
+   <ul class="feature-list">
+    <li>Quick replies during business hours</li>
+    <li>Send product photos and questions</li>
+    <li>Follow up on quotations and orders</li>
+    <li>Easy communication worldwide</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+ <div class="wrap two-col">
+  <div>
+   <div class="section-number">11 / GET IN TOUCH</div>
+   <h2 data-i18n="contactTitle">Contact Our Team</h2>
+
+   <p data-i18n="contactIntro">
+    Tell us what you need. Our team can help with product information,
+    quotations and export inquiries.
+   </p>
+
+   <p class="contact-item">
+    <strong>Company</strong>
+    Linyi Yibaiqian Trading Co., Ltd.
+   </p>
+
+   <p class="contact-item">
+    <strong>Email</strong>
+    <a id="emailLink" href="mailto:postmaster@yibaiqian.ltd">
+     postmaster@yibaiqian.ltd
+    </a>
+   </p>
+
+   <p class="contact-item">
+    <strong>Tel / WhatsApp</strong>
+    <a id="whatsappText" href="#">+86 151 9293 1319</a><br>
+    <a id="whatsappText2" href="#">+86 182 6591 1387</a>
+   </p>
+
+   <p class="contact-item">
+    <strong>Address</strong>
+    Room 509, Chuangye Building, Beiyuan Road, Lanshan District,
+    Linyi City, Shandong Province, China
+   </p>
+
+   <p class="contact-item">
+    <strong>Business hours</strong>
+    Monday–Sunday 9:00–18:00
+   </p>
+  </div>
+
+  <div class="panel">
+   <h3 data-i18n="sendInquiry">Send an Inquiry</h3>
+
+   <form id="contactForm">
+    <label>Your name</label>
+    <input id="contactName" required maxlength="100">
+
+    <label>Email or WhatsApp</label>
+    <input id="contactEmail" required maxlength="150">
+
+    <label>Product of interest</label>
+    <input id="contactProduct" maxlength="150">
+
+    <label>Message</label>
+    <textarea id="contactMessage" required maxlength="4000"></textarea>
+
+    <button type="submit">Send Inquiry</button>
+   </form>
+
+   <p class="notice">
+    This form opens an email draft addressed to our company.
+    A server-side form service is required for automatic online submissions.
+   </p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="wrap footer-grid">
+  <div>
+   <div class="logo"><span>YIBAIQIAN</span> GLOBAL</div>
+   <p>Global products. Worldwide connections.</p>
+   <p class="notice">
+    © <span id="year"></span> Linyi Yibaiqian Trading Co., Ltd.
+    All rights reserved.
+   </p>
+  </div>
+
+  <div>
+   <h3>Explore</h3>
+   <p><a href="#products">Products</a></p>
+   <p><a href="#hardware">Hardware & Tools</a></p>
+   <p><a href="#certifications">Certifications</a></p>
+   <p><a href="#articles">Articles & News</a></p>
+   <p><a href="#reviews">Reviews</a></p>
+  </div>
+
+  <div>
+   <h3>Contact</h3>
+   <p><a href="#contact">Contact Us</a></p>
+   <p><a id="footerWhatsApp" href="#">WhatsApp</a></p>
+   <p><a id="footerEmail" href="mailto:postmaster@yibaiqian.ltd">Email</a></p>
+   <p><a href="privacy.html">Privacy Policy</a></p>
+  </div>
+ </div>
+</footer>
+
+<a class="whatsapp" id="whatsappButton" href="#" target="_blank" rel="noopener">
+ WhatsApp Us
+</a>
+
+<!-- ARTICLE MODAL -->
+
+<div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <div class="article-meta" id="modalMeta"></div>
+  <h3 id="modalTitle"></h3>
+  <p id="modalBody"></p>
+  <button onclick="closeArticle()">Close</button>
+ </div>
+</div>
+
+<!-- HARDWARE MODAL -->
+
+<div class="modal" id="hwModal" role="dialog" aria-modal="true" aria-labelledby="hwDetailName">
+ <div class="modal-box">
+  <img id="hwDetailImage" alt="">
+  <h3 id="hwDetailName"></h3>
+
+  <h4 class="hw-sub">Material Description</h4>
+  <div class="hw-details" id="hwDetailDescription"></div>
+
+  <h4 class="hw-sub">Dimensions / Specifications</h4>
+  <div class="hw-details" id="hwDetailSpecs"></div>
+
+  <p>
+   <a id="hwInquiryLink" href="#" target="_blank" rel="noopener" style="color:var(--gold)">
+    Ask about this product
+   </a>
+  </p>
+
+  <button onclick="closeHwDetails()">Close</button>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+<script>
+
+/* COMPANY */
+
+const COMPANY = {
+ name:"Linyi Yibaiqian Trading Co., Ltd.",
+ email:"postmaster@yibaiqian.ltd",
+ whatsapp:"8615192931319",
+ whatsapp2:"8618265911387"
+};
+
+/* PRODUCTS */
+
+const products = [
+ {
+  id:1,
+  name:"Electric Motorcycle",
+  category:"Electric Motorcycles",
+  image:"images/electric-motorcycle.png",
+  description:"Electric motorcycle for daily commuting and delivery use, with OEM customization for overseas markets.",
+  specs:"Motor power, battery capacity, range and speed configurations available on request.",
+  features:["OEM customization available","Export-ready packaging","Spare parts support","Sample orders accepted"],
+  inquiry:"Electric Motorcycle"
+ },
+ {
+  id:2,
+  name:"Electric Tricycle",
+  category:"Electric Tricycles",
+  image:"images/electric-tricycle.png",
+  description:"Electric tricycle for cargo and passenger transport, suited to delivery, agriculture and logistics.",
+  specs:"Cargo box or passenger body options. Battery and motor configurations available on request.",
+  features:["Cargo and passenger versions","OEM customization","Export packing","After-sales parts support"],
+  inquiry:"Electric Tricycle"
+ },
+ {
+  id:3,
+  name:"X1 All-Terrain Robot Dog",
+  category:"Robot Dogs",
+  image:"images/robot-dog-x1.png",
+  description:"Quadruped robot for inspection, education and research applications across uneven terrain.",
+  specs:"Payload, battery life, sensors and control options available on request.",
+  features:["All-terrain mobility","Inspection and research use","Configurable sensors","Technical support"],
+  inquiry:"X1 All-Terrain Robot Dog"
+ },
+ {
+  id:4,
+  name:"Aerial Photography Drone",
+  category:"Drones",
+  image:"images/drone.png",
+  description:"Camera drone for aerial photography, surveying and inspection work.",
+  specs:"Flight time, camera specifications and control range available on request.",
+  features:["Aerial photography","Surveying and inspection","Spare batteries and parts","Export packing"],
+  inquiry:"Aerial Photography Drone"
+ },
+ {
+  id:5,
+  name:"High-Horsepower Agricultural Tractor",
+  category:"Agricultural Machinery",
+  image:"images/agricultural-tractor.png",
+  description:"High-horsepower tractor for field preparation and farm transport.",
+  specs:"Horsepower, drive type and implement options available on request.",
+  features:["High-horsepower range","Implement compatibility","Spare parts support","Export documentation"],
+  inquiry:"High-Horsepower Agricultural Tractor"
+ },
+ {
+  id:6,
+  name:"M-Series Compressed Air Foam Fire Truck",
+  category:"Fire Trucks",
+  image:"images/fire-truck.png",
+  description:"Compressed air foam system fire truck for municipal and industrial firefighting applications.",
+  specs:"Tank capacity, pump configuration and chassis options available on request.",
+  features:["Compressed air foam system","Municipal and industrial use","Chassis options","Technical documentation"],
+  inquiry:"M-Series CAFS Fire Truck"
+ },
+ {
+  id:7,
+  name:"SW01 Hexagon Wrench",
+  category:"Hardware Tools",
+  image:"images/hexagon-wrench-series.png",
+  description:"SW01 hexagon wrench from our hardware tools collection.",
+  specs:"Contact us for verified dimensions, material information and specifications.",
+  features:["Hardware tool collection","Product details available on request","Export inquiries welcome"],
+  inquiry:"SW01 Hexagon Wrench"
+ }
+];
+
+/* ARTICLES */
+
+const articles = [
+ {
+  title:"How to Choose an Electric Tricycle for Your Market",
+  category:"Buying Guide",
+  date:"Buying Guide",
+  summary:"What to compare before ordering electric tricycles: battery type, cargo capacity, motor power and spare parts.",
+  body:"Before choosing an electric tricycle, consider its intended application, battery technology, motor configuration, cargo capacity, charging requirements and local road regulations. Request verified technical specifications and check the availability of spare parts."
+ },
+ {
+  title:"Electric Motorcycles: What Buyers Should Know",
+  category:"Product Guide",
+  date:"Product Guide",
+  summary:"An introduction to electric motorcycles, their main components and the questions buyers should ask.",
+  body:"Electric motorcycles combine an electric motor, controller, battery and charging system. Buyers should compare range, speed, battery capacity, charging requirements, local regulations and maintenance support."
+ },
+ {
+  title:"Company News and Industry Updates",
+  category:"Company News",
+  date:"Company News",
+  summary:"Product releases, company updates and developments in electric mobility and machinery.",
+  body:"Welcome to the Yibaiqian Global news centre. Visit this section for product updates, company announcements and useful international trade information."
+ }
+];
+
+/* TRANSLATIONS */
+
+const translations = {
+ en:{
+  navProducts:"Products",navHardware:"Hardware",navAbout:"About",
+  navCert:"Certifications",navArticles:"Articles & News",
+  navReviews:"Reviews",navContact:"Contact",
+  heroEyebrow:"Linyi Yibaiqian Trading Co., Ltd. · Worldwide export",
+  heroTitle:"Electric Mobility, Robotics & Machinery for Global Markets",
+  heroText:"From electric motorcycles and tricycles to drones, robot dogs, agricultural tractors and fire trucks — export-ready equipment with OEM customization.",
+  explore:"Explore Products",contactUs:"Contact Us",
+  productsTitle:"Our Products",
+  productsIntro:"Explore our range. Select a product to request details, pricing and export information.",
+  detailTitle:"Product Details & Specifications",
+  hwTitle:"Hardware & Tools Catalogue",
+  hwIntro:"Browse our hardware products with pictures, material descriptions and dimensions.",
+  aboutTitle:"A Partner for Global Business",
+  aboutText:"Linyi Yibaiqian Trading Co., Ltd. is an export-oriented trading company based in Linyi, Shandong, China. We supply electric mobility vehicles, robotics, agricultural machinery and fire-fighting equipment to buyers worldwide.",
+  globalTitle:"Worldwide Distribution",
+  globalText:"We support international inquiries, product customization, shipping arrangements, export documentation and after-sales parts supply.",
+  certTitle:"Certifications & Compliance",
+  certIntro:"Company registrations and product certifications. Supporting documents can be provided upon request.",
+  articlesTitle:"Articles & News",
+  articlesIntro:"Product guides, industry information and company updates.",
+  reviewsTitle:"Customer Reviews",
+  reviewsIntro:"Read customer experiences and share your feedback.",
+  leaveReview:"Leave a Review",
+  contactTitle:"Contact Our Team",
+  contactIntro:"Tell us what you need. Our team can help with product information, quotations and export inquiries.",
+  sendInquiry:"Send an Inquiry"
+ },
+
+ zh:{
+  navProducts:"产品",navHardware:"五金产品",navAbout:"关于我们",
+  navCert:"资质证书",navArticles:"文章与新闻",
+  navReviews:"客户评价",navContact:"联系我们",
+  heroEyebrow:"临沂壹佰仟进出口贸易有限公司 · 全球出口",
+  heroTitle:"面向全球市场的电动出行、机器人及机械设备",
+  heroText:"从电动摩托车、电动三轮车到无人机、机器狗、农用拖拉机与消防车，提供出口级设备及 OEM 定制服务。",
+  explore:"浏览产品",contactUs:"联系我们",
+  productsTitle:"我们的产品",
+  productsIntro:"浏览产品并咨询详情、价格和出口信息。",
+  detailTitle:"产品详情与规格",
+  hwTitle:"五金与工具目录",
+  hwIntro:"浏览五金产品图片、材质说明和尺寸规格。",
+  aboutTitle:"值得信赖的全球商业伙伴",
+  aboutText:"临沂壹佰仟进出口贸易有限公司位于山东临沂，是一家面向出口的贸易公司，为全球客户提供电动出行车辆、机器人、农业机械与消防装备。",
+  globalTitle:"全球分销",
+  globalText:"我们支持国际询盘、产品定制、运输安排、出口单证及售后配件供应。",
+  certTitle:"资质与合规",
+  certIntro:"公司备案与产品认证，可应要求提供相关证明文件。",
+  articlesTitle:"文章与新闻",
+  articlesIntro:"产品指南、行业信息和公司动态。",
+  reviewsTitle:"客户评价",
+  reviewsIntro:"阅读客户体验并分享您的反馈。",
+  leaveReview:"发表评价",
+  contactTitle:"联系我们",
+  contactIntro:"请告诉我们您的需求，我们可以提供产品信息、报价和出口咨询。",
+  sendInquiry:"发送询价"
+ }
+};
+
+/* HELPERS */
+
+function escapeHTML(s) {
+ return String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+let currentLang="en";
+
+function t(key) {
+ return translations[currentLang]?.[key] ||
+        translations.en[key] || key;
+}
+
+/* PRODUCT RENDERING */
+
+function renderProducts(filter="") {
+ const grid=document.getElementById("productGrid");
+ const q=filter.toLowerCase().trim();
+
+ const items=products.filter(p=>
+  (p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)
+ );
+
+ grid.innerHTML=items.map(p=>`
+  <article class="card">
+   <div class="product-image">
+    <img src="${escapeHTML(p.image)}"
+     alt="${escapeHTML(p.name)}"
+     loading="lazy"
+     onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="placeholder" style="display:none">
+     Image unavailable
+    </span>
+   </div>
+
+   <div class="card-body">
+    <div class="tag">${escapeHTML(p.category)}</div>
+    <h3>${escapeHTML(p.name)}</h3>
+    <p>${escapeHTML(p.description)}</p>
+
+    <div class="card-actions">
+     <button onclick="showProduct(${p.id})">View Details</button>
+     <a class="btn btn-outline" href="#contact"
+      onclick="selectInquiry('${escapeHTML(p.inquiry)}')">
+      Inquiry
+     </a>
+    </div>
+   </div>
+  </article>
+ `).join("") || '<div class="empty">No products found.</div>';
+}
+
+function showProduct(id) {
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailIntro").textContent=p.description;
+ document.getElementById("detailSpecs").textContent=p.specs;
+
+ document.getElementById("detailFeatures").innerHTML=
+  p.features.map(x=>`<li>${escapeHTML(x)}</li>`).join("");
+
+ const image=document.createElement("img");
+ image.src=p.image;
+ image.alt=p.name;
+ image.onerror=function(){
+  document.getElementById("detailImage").textContent="Image unavailable";
+ };
+
+ const holder=document.getElementById("detailImage");
+ holder.replaceChildren(image);
+
+ document.getElementById("detailInquiry").onclick=()=>{
+  selectInquiry(p.inquiry);
+ };
+
+ document.getElementById("product-detail").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+function selectInquiry(name) {
+ document.getElementById("contactProduct").value=name;
+}
+
+/* HARDWARE CATALOGUE */
+
+let hwProducts=[];
+
+function hwImagePath(value) {
+ let path=String(value||"").replace(/\\/g,"/").replace(/^\.?\//,"");
+ if(path.startsWith("images/"))return "hardware-catalogue/"+path;
+ return "hardware-catalogue/images/"+path;
+}
+
+function loadHardware() {
+ const count=document.getElementById("hwCount");
+
+ if(typeof Papa==="undefined") {
+  count.textContent="Catalogue library could not load. Check your internet connection.";
+  return;
+ }
+
+ Papa.parse("hardware-catalogue/catalogue_details.csv",{
+  download:true,
+  header:true,
+  skipEmptyLines:true,
+
+  complete:function(result) {
+   hwProducts=result.data.map((row,index)=>({
+    key:index,
+    id:row["Serial No."]||index+1,
+    name:row["Product / Model"]||"Product",
+    description:row["Material Description"]||"",
+    specs:row["Dimensions / Specifications"]||"",
+    image:hwImagePath(row["Image file"]||"")
+   })).filter(p=>p.name);
+
+   renderHardware();
+  },
+
+  error:function() {
+   count.textContent="Could not load hardware catalogue. Check your CSV file.";
+  }
+ });
+}
+
+function renderHardware() {
+ const query=document.getElementById("hwSearch").value.toLowerCase().trim();
+
+ const list=hwProducts.filter(p=>
+  (p.name+" "+p.description+" "+p.specs).toLowerCase().includes(query)
+ );
+
+ document.getElementById("hwCount").textContent=
+  `Showing ${list.length} of ${hwProducts.length} hardware products`;
+
+ document.getElementById("hwProducts").innerHTML=list.map(p=>`
+  <article class="hw-card">
+   <img src="${escapeHTML(p.image)}"
+    alt="${escapeHTML(p.name)}"
+    loading="lazy"
+    onerror="this.alt='Image unavailable'">
+
+   <div class="hw-body">
+    <small>PRODUCT ${escapeHTML(p.id)}</small>
+    <h3>${escapeHTML(p.name)}</h3>
+    <p>${escapeHTML(p.description)}</p>
+    <button onclick="showHwDetails(${p.key})">Full Details</button>
+   </div>
+  </article>
+ `).join("") || '<div class="empty">No hardware products found.</div>';
+}
+
+function showHwDetails(key) {
+ const p=hwProducts.find(x=>x.key===key);
+ if(!p)return;
+
+ document.getElementById("hwDetailImage").src=p.image;
+ document.getElementById("hwDetailImage").alt=p.name;
+ document.getElementById("hwDetailName").textContent=p.name;
+
+ document.getElementById("hwDetailDescription").textContent=
+  p.description||"Not specified in catalogue.";
+
+ document.getElementById("hwDetailSpecs").textContent=
+  p.specs||"Not specified in catalogue.";
+
+ const message=encodeURIComponent(
+  "Hello, I would like information about "+p.name
+ );
+
+ document.getElementById("hwInquiryLink").href=
+  "https://wa.me/"+COMPANY.whatsapp+"?text="+message;
+
+ document.getElementById("hwModal").style.display="flex";
+}
+
+function closeHwDetails() {
+ document.getElementById("hwModal").style.display="none";
+}
+
+/* ARTICLES */
+
+function renderArticles() {
+ document.getElementById("articleGrid").innerHTML=articles.map((a,i)=>`
+  <article class="card">
+   <div class="card-body">
+    <div class="article-meta">${escapeHTML(a.category)} · ${escapeHTML(a.date)}</div>
+    <h3>${escapeHTML(a.title)}</h3>
+    <p>${escapeHTML(a.summary)}</p>
+    <div class="card-actions">
+     <button class="btn-outline" onclick="readArticle(${i})">Read Article</button>
+    </div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function readArticle(i) {
+ const a=articles[i];
+ if(!a)return;
+
+ document.getElementById("modalMeta").textContent=a.category;
+ document.getElementById("modalTitle").textContent=a.title;
+ document.getElementById("modalBody").textContent=a.body;
+ document.getElementById("articleModal").style.display="flex";
+}
+
+function closeArticle() {
+ document.getElementById("articleModal").style.display="none";
+}
+
+/* MODAL EVENTS */
+
+["articleModal","hwModal"].forEach(id=>{
+ document.getElementById(id).addEventListener("click",e=>{
+  if(e.target.id===id) {
+   document.getElementById(id).style.display="none";
+  }
+ });
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") {
+  closeArticle();
+  closeHwDetails();
+ }
+});
+
+/* REVIEWS AND QUESTIONS */
+
+let reviews=[];
+let questions=[];
+
+function loadStore() {
+ try {
+  reviews=JSON.parse(localStorage.getItem("ybq_reviews")||"[]");
+  questions=JSON.parse(localStorage.getItem("ybq_questions")||"[]");
+ }catch(e) {
+  reviews=[];
+  questions=[];
+ }
+
+ if(!Array.isArray(reviews))reviews=[];
+ if(!Array.isArray(questions))questions=[];
+}
+
+function saveStore() {
+ try {
+  localStorage.setItem("ybq_reviews",JSON.stringify(reviews));
+  localStorage.setItem("ybq_questions",JSON.stringify(questions));
+ }catch(e) {
+  console.warn("Local storage unavailable");
+ }
+}
+
+function renderReviews() {
+ document.getElementById("reviewList").innerHTML=
+ reviews.length?reviews.map(r=>`
+  <div class="review">
+   <strong>${escapeHTML(r.name)}</strong> · ${escapeHTML(r.product)}
+   <div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div>
+   <p>${escapeHTML(r.text)}</p>
+  </div>
+ `).join(""):'<p class="empty">Be the first to leave a review.</p>';
+}
+
+function renderQuestions() {
+ document.getElementById("questionList").innerHTML=
+ questions.length?questions.map(q=>`
+  <div class="review">
+   <strong>${escapeHTML(q.product)}</strong>
+   <p>${escapeHTML(q.text)}</p>
+   <span class="notice">
+    Question submitted by ${escapeHTML(q.name)} · Awaiting company response
+   </span>
+  </div>
+ `).join(""):'<p class="empty">No questions yet. Ask us about a product.</p>';
+}
+
+/* FORMS */
+
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ reviews.unshift({
+  name:document.getElementById("reviewName").value.trim(),
+  product:document.getElementById("reviewProduct").value.trim(),
+  rating:+document.getElementById("reviewRating").value,
+  text:document.getElementById("reviewText").value.trim()
+ });
+
+ saveStore();
+ renderReviews();
+ e.target.reset();
+});
+
+document.getElementById("questionForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ questions.unshift({
+  name:document.getElementById("questionName").value.trim(),
+  product:document.getElementById("questionProduct").value.trim(),
+  text:document.getElementById("questionText").value.trim()
+ });
+
+ saveStore();
+ renderQuestions();
+ e.target.reset();
+});
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const subject=encodeURIComponent(
+  "Website inquiry: "+(document.getElementById("contactProduct").value||"General")
+ );
+
+ const body=encodeURIComponent(
+  "Name: "+document.getElementById("contactName").value+
+  "\nContact: "+document.getElementById("contactEmail").value+
+  "\nProduct: "+document.getElementById("contactProduct").value+
+  "\n\nMessage:\n"+document.getElementById("contactMessage").value
+ );
+
+ window.location.href="mailto:"+COMPANY.email+
+  "?subject="+subject+"&body="+body;
+});
+
+/* SEARCH */
+
+document.getElementById("productSearch").addEventListener("input",e=>{
+ renderProducts(e.target.value);
+});
+
+document.getElementById("hwSearch").addEventListener("input",renderHardware);
+
+/* LANGUAGE */
+
+function setLanguage(lang) {
+ currentLang=lang;
+
+ const dict=translations[lang]||translations.en;
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(dict[key])el.textContent=dict[key];
+ });
+
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+ if(hwProducts.length)renderHardware();
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+ setLanguage(e.target.value);
+});
+
+/* MOBILE MENU */
+
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+
+menuToggle.addEventListener("click",()=>{
+ const open=mainNav.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded",String(open));
+});
+
+mainNav.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+ });
+});
+
+/* CONTACT LINKS */
+
+function setupContact() {
+ const n1=COMPANY.whatsapp;
+ const n2=COMPANY.whatsapp2;
+
+ const msg=encodeURIComponent(
+  "Hello, I found your website and would like to ask about a product."
+ );
+
+ const wa1="https://wa.me/"+n1+"?text="+msg;
+ const wa2="https://wa.me/"+n2+"?text="+msg;
+
+ [
+  "whatsappButton",
+  "footerWhatsApp",
+  "whatsappText",
+  "whatsappSectionButton"
+ ].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.href=wa1;
+ });
+
+ ["whatsappText2","whatsappSectionButton2"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.href=wa2;
+ });
+
+ const mail="mailto:"+COMPANY.email;
+
+ ["emailLink","footerEmail"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.href=mail;
+ });
+}
+
+/* INITIALIZATION */
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+loadStore();
+renderProducts();
+renderArticles();
+renderReviews();
+renderQuestions();
+setupContact();
+loadHardware();
+
+</script>
+</body>
+</html>
