@@ -1,0 +1,105 @@
+/* ==========================================================
+   YIBAIQIAN GLOBAL - style.css
+   Same look as the 2026 EV Catalogue page.
+   Edit the colours/sizes in :root to retheme the whole site.
+   ========================================================== */
+:root{
+  --navy:#08111f; --navy-2:#0f1d33; --accent:#3aa0ff; --accent-2:#ffb43a;
+  --bg:#f3f5f9; --card:#ffffff; --text:#16202e; --muted:#5d6b7e; --line:#e1e6ee;
+  --radius:14px; --shadow:0 6px 24px rgba(8,17,31,.08); --maxw:1280px;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;
+  font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.2;color:var(--navy);margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,4vw,2.9rem)}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em;color:var(--muted)}
+.container,.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* ---------- Header / nav ---------- */
+header,.site-header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+header .container,header .wrap,.site-header .container,.site-header .wrap,
+header nav{display:flex;align-items:center;justify-content:space-between}
+header .container,header .wrap{min-height:64px}
+.logo,.brand{font-weight:800;letter-spacing:.14em;color:#fff;text-decoration:none}
+.logo span,.brand span{color:var(--accent)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#c9d4e5;font-size:.92rem;padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a.active,nav a.on{color:#fff;border-color:var(--accent);text-decoration:none}
+.menu-toggle,.hamburger{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;display:none}
+select{background:var(--navy-2);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px}
+@media(max-width:860px){
+  nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--navy);padding:8px 20px 16px}
+  nav.open,nav.show,nav.active-menu{display:flex}
+  nav a{padding:12px 0}
+  .menu-toggle,.hamburger{display:block}
+}
+
+/* ---------- Hero ---------- */
+.hero,#hero,.banner{background:linear-gradient(135deg,var(--navy),var(--navy-2) 60%,#12305a);
+  color:#fff;padding:72px 0 80px}
+.hero h1,.hero h2,#hero h1,.banner h1{color:#fff}
+.hero p,#hero p,.banner p{color:#b9c7dc;max-width:62ch}
+
+/* ---------- Sections ---------- */
+section{padding:56px 0}
+section:nth-of-type(even){background:#fff}
+section>h2,.section-title{text-align:center;margin-bottom:32px}
+section>h2::after,.section-title::after{content:"";display:block;width:56px;height:3px;
+  background:var(--accent);margin:12px auto 0;border-radius:3px}
+
+/* ---------- Cards / grids ---------- */
+.grid,.cards,.products,.product-grid{display:grid;gap:22px;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card,.product,.product-card,.item,article{background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;transition:transform .2s,box-shadow .2s}
+.card:hover,.product:hover,.product-card:hover,.item:hover{transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(8,17,31,.14)}
+.card img,.product img,.product-card img,.item img{width:100%;border-radius:10px;
+  border:1px solid var(--line);background:#fff;margin-bottom:12px}
+
+/* ---------- Buttons ---------- */
+.btn,button,.button,input[type=submit]{display:inline-block;background:var(--accent);color:#fff;
+  border:0;border-radius:999px;padding:12px 26px;font-weight:600;font-size:.95rem;cursor:pointer;
+  transition:.2s;text-decoration:none}
+.btn:hover,button:hover,.button:hover,input[type=submit]:hover{background:#1e86e8;
+  transform:translateY(-1px);text-decoration:none}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+
+/* ---------- Tables (e.g. catalogue / specs) ---------- */
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.92rem}
+th{background:var(--navy);color:#fff;font-weight:600;letter-spacing:.04em}
+tbody tr:hover td{background:#f8fbff}
+
+/* ---------- Forms (contact) ---------- */
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;background:#fff;color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy);color:#b9c7dc;padding:44px 0 24px;font-size:.9rem}
+footer h4{color:#fff}
+footer a{display:block;color:#b9c7dc;padding:3px 0}
+footer a:hover{color:#fff;text-decoration:none}
+footer .copy,footer .copyright,footer small{display:block;border-top:1px solid rgba(255,255,255,.1);
+  margin-top:28px;padding-top:16px;font-size:.82rem}
+
+/* ---------- Print ---------- */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff}
+  header,footer,.menu-toggle{display:none}
+  section{padding:16px 0;break-inside:avoid}
+}
