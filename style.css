@@ -3,7 +3,6 @@
    Catalogue look (navy header/hero/footer, light content area),
    written for the real class names used in index.html.
    Change the colours in :root to retheme the whole site.
-   Rollback: style-original.css is the previous dark/gold design.
    ========================================================== */
 :root{
   --navy:#08111f; --navy-2:#0f1d33; --navy-3:#12305a;
